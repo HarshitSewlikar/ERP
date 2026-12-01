@@ -1,0 +1,30 @@
+[project]
+name = "sanjeevani-mini-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", "logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
+ignore = [
+    "S101",    # assert is how pytest checks
+    "RUF012",  # Django and DRF class attributes are mutable by convention
+    "DJ001",   # models mirror legacy columns, which are nullable text; the model must say what the table holds
+    "DJ008",   # unmanaged table mappings need no __str__
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106"]  # the demo password is test data
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "erp_project.settings_test"
+python_files = ["test_*.py"]
+testpaths = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "demo_data: relies on the facts of section 5 of the problem statement as restored from the backup",
+]

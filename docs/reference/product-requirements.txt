@@ -1,0 +1,42 @@
+# erp-backend runtime dependencies (UTF-8, LF). Dev/test tooling: requirements-dev.txt.
+# Pins are exact. Bump deliberately, then run:  pip-audit -r requirements.txt
+Django==5.2.17
+djangorestframework==3.18.2
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.3.1
+django-filter==24.1
+drf-spectacular==0.30.0
+drf-spectacular-sidecar==2026.9.1
+mssql-django==1.7
+pyodbc==5.2.0
+python-dotenv==1.2.2
+PyJWT==2.15.1
+redis==7.4.1
+python-dateutil==2.8.2
+# Sealing the secrets the application sends on (core.crypto); xhtml2pdf's pyHanko needs it too
+cryptography==50.0.1
+# Passkeys (concepts prompt 03): WebAuthn options and checks, never hand-written CBOR or COSE (py_webauthn, BSD-3-Clause)
+webauthn==3.0.1
+# Files / documents
+pillow==13.0.0
+openpyxl==3.1.5
+reportlab==4.4.4
+xhtml2pdf==0.2.17
+# Joining PDF pages (the payment advice with its annexure); xhtml2pdf already pulls it in
+pypdf==6.21.4
+weasyprint==70.0
+# Multi-process-safe log rotation (LOG_HANDLER_CLASS=concurrent_log_handler.ConcurrentRotatingFileHandler)
+concurrent-log-handler==0.9.29
+# The task queue (audit-2 prompt 08, phase 3): django-q2 on its ORM broker (the SQL Server database,
+# no Redis) runs PDFs, e-mail batches and the scheduled commands; MIT-licensed, as is picklefield.
+django-q2==1.11.1
+django-picklefield==3.4.0
+# WSGI servers
+waitress==3.0.2 ; sys_platform == "win32"
+gunicorn==24.1.1 ; sys_platform != "win32"
+# The chat realtime gateway (docs/audit-2/chat, D28): a second, ASGI process per profile that
+# holds the WebSockets; HTTP stays on waitress. Pub/sub uses redis.asyncio (pinned above), so no
+# channels_redis; uvicorn runs on the asyncio loop (no uvloop on Windows). All BSD-licensed.
+channels==4.3.2
+uvicorn==0.54.0
+websockets==17.1

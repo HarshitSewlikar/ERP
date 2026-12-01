@@ -1,0 +1,1516 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Sanjeevani Mini API",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/api/auth/login/finalize/": {
+            "post": {
+                "operationId": "auth_login_finalize_create",
+                "summary": "Sign-in step 2: issue the token pair for the chosen unit and year",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginFinalizeRequestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/LoginFinalizeResponse"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "423": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/login/init/": {
+            "post": {
+                "operationId": "auth_login_init_create",
+                "summary": "Sign-in step 1: check the password, list units and years",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginInitRequestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/LoginInitResponse"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "423": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/logout/": {
+            "post": {
+                "operationId": "auth_logout_create",
+                "summary": "End the session",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "423": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/switch-context/": {
+            "get": {
+                "operationId": "auth_switch_context_retrieve",
+                "description": "GET lists the units and years again; POST issues a new pair for the same session (section 4.4).",
+                "summary": "The units and years this session may switch to",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/SwitchContextChoices"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "423": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "auth_switch_context_create",
+                "description": "GET lists the units and years again; POST issues a new pair for the same session (section 4.4).",
+                "summary": "Switch unit and/or year without signing in again",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SwitchContextRequestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/LoginFinalizeResponse"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "423": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/token/refresh/": {
+            "post": {
+                "operationId": "auth_token_refresh_create",
+                "description": "The refresh cookie plus X-CSRF-Token (double submit). Rotates: the presented refresh token is blacklisted.",
+                "summary": "New access token from the refresh cookie (needs X-CSRF-Token)",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/LoginFinalizeResponse"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "423": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/health/": {
+            "get": {
+                "operationId": "health_retrieve",
+                "summary": "Liveness and database check",
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Health"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/me/": {
+            "get": {
+                "operationId": "users_me_retrieve",
+                "summary": "Who I am: identity, flags, session, company block, capabilities",
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Me"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/me/change-password/": {
+            "post": {
+                "operationId": "users_me_change_password_create",
+                "summary": "Change my own password",
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ChangePasswordRequestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/me/rights/": {
+            "get": {
+                "operationId": "users_me_rights_retrieve",
+                "summary": "My eight flags per menu and per form in the session unit",
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ok",
+                                        "data",
+                                        "meta"
+                                    ],
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "enum": [
+                                                true
+                                            ]
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MyRights"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "additionalProperties": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "default": {
+                        "description": "Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorEnvelope"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ChangePasswordRequestRequest": {
+                "type": "object",
+                "properties": {
+                    "current_password": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                    },
+                    "new_password": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                    },
+                    "confirm_password": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                    }
+                },
+                "required": [
+                    "confirm_password",
+                    "current_password",
+                    "new_password"
+                ]
+            },
+            "FinancialYearChoice": {
+                "type": "object",
+                "properties": {
+                    "from_date": {
+                        "type": "string"
+                    },
+                    "to_date": {
+                        "type": "string"
+                    },
+                    "display_value": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "display_value",
+                    "from_date",
+                    "to_date"
+                ]
+            },
+            "Health": {
+                "type": "object",
+                "properties": {
+                    "database": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "database"
+                ]
+            },
+            "LoginFinalizeRequestRequest": {
+                "type": "object",
+                "properties": {
+                    "user_name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "password": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                    },
+                    "profcen_cd": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3
+                    },
+                    "financial_year": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The FROM_DATE of the year, e.g. 04/2026",
+                        "maxLength": 7
+                    },
+                    "new_password": {
+                        "type": "string",
+                        "maxLength": 128
+                    },
+                    "confirm_password": {
+                        "type": "string",
+                        "maxLength": 128
+                    }
+                },
+                "required": [
+                    "financial_year",
+                    "password",
+                    "profcen_cd",
+                    "user_name"
+                ]
+            },
+            "LoginFinalizeResponse": {
+                "type": "object",
+                "properties": {
+                    "access": {
+                        "type": "string"
+                    },
+                    "refresh_in_cookie": {
+                        "type": "boolean"
+                    },
+                    "session_timeout": {
+                        "type": "integer",
+                        "description": "Seconds"
+                    }
+                },
+                "required": [
+                    "access",
+                    "refresh_in_cookie",
+                    "session_timeout"
+                ]
+            },
+            "LoginInitRequestRequest": {
+                "type": "object",
+                "properties": {
+                    "user_name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "password": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                    }
+                },
+                "required": [
+                    "password",
+                    "user_name"
+                ]
+            },
+            "LoginInitResponse": {
+                "type": "object",
+                "properties": {
+                    "available_roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "eligible_profit_centers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProfitCentreChoice"
+                        }
+                    },
+                    "financial_years": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FinancialYearChoice"
+                        }
+                    },
+                    "must_change_password": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "available_roles",
+                    "eligible_profit_centers",
+                    "financial_years",
+                    "must_change_password"
+                ]
+            },
+            "Me": {
+                "type": "object",
+                "properties": {
+                    "user": {
+                        "$ref": "#/components/schemas/MeUser"
+                    },
+                    "flags": {
+                        "$ref": "#/components/schemas/MeFlags"
+                    },
+                    "session": {
+                        "$ref": "#/components/schemas/MeSession"
+                    },
+                    "company": {
+                        "$ref": "#/components/schemas/MeCompany"
+                    },
+                    "capabilities": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "feature_flags": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "boolean"
+                        }
+                    }
+                },
+                "required": [
+                    "capabilities",
+                    "company",
+                    "feature_flags",
+                    "flags",
+                    "session",
+                    "user"
+                ]
+            },
+            "MeCompany": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "pin": {
+                        "type": "string"
+                    },
+                    "phone": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "pan": {
+                        "type": "string"
+                    },
+                    "profit_centre": {
+                        "$ref": "#/components/schemas/MeProfitCentre"
+                    }
+                },
+                "required": [
+                    "address",
+                    "email",
+                    "name",
+                    "pan",
+                    "phone",
+                    "pin",
+                    "profit_centre",
+                    "state"
+                ]
+            },
+            "MeFlags": {
+                "type": "object",
+                "properties": {
+                    "is_superuser": {
+                        "type": "boolean"
+                    },
+                    "is_superuser_role": {
+                        "type": "boolean"
+                    },
+                    "superuser": {
+                        "type": "boolean",
+                        "description": "Either of the two (section 4.5 step 2)"
+                    },
+                    "must_change_password": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "is_superuser",
+                    "is_superuser_role",
+                    "must_change_password",
+                    "superuser"
+                ]
+            },
+            "MeProfitCentre": {
+                "type": "object",
+                "properties": {
+                    "profcen_cd": {
+                        "type": "string"
+                    },
+                    "profcen_desc": {
+                        "type": "string"
+                    },
+                    "gst_no": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "gst_no",
+                    "profcen_cd",
+                    "profcen_desc",
+                    "state"
+                ]
+            },
+            "MeSession": {
+                "type": "object",
+                "properties": {
+                    "profcen_cd": {
+                        "type": "string"
+                    },
+                    "financial_year": {
+                        "type": "string",
+                        "description": "\"04/2026-03/2027\""
+                    },
+                    "fy_label": {
+                        "type": "string",
+                        "description": "\"2026-27\""
+                    },
+                    "fy_start": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "fy_end": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "financial_year",
+                    "fy_end",
+                    "fy_label",
+                    "fy_start",
+                    "profcen_cd"
+                ]
+            },
+            "MeUser": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "user_name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "emp_no": {
+                        "type": "string"
+                    },
+                    "role_id": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "role_name": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email",
+                    "emp_no",
+                    "id",
+                    "role_id",
+                    "role_name",
+                    "user_name"
+                ]
+            },
+            "MyRights": {
+                "type": "object",
+                "properties": {
+                    "profcen_cd": {
+                        "type": "string"
+                    },
+                    "superuser": {
+                        "type": "boolean"
+                    },
+                    "menus": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/RightsFlags"
+                        },
+                        "description": "Keyed by Menu_id as text, e.g. \"19\""
+                    },
+                    "forms": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/RightsFlags"
+                        },
+                        "description": "Keyed by upper-case Form_Name, e.g. \"FRMINVOICE\""
+                    }
+                },
+                "required": [
+                    "forms",
+                    "menus",
+                    "profcen_cd",
+                    "superuser"
+                ]
+            },
+            "ProfitCentreChoice": {
+                "type": "object",
+                "properties": {
+                    "profcen_cd": {
+                        "type": "string"
+                    },
+                    "profcen_desc": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "profcen_cd",
+                    "profcen_desc"
+                ]
+            },
+            "RightsFlags": {
+                "type": "object",
+                "properties": {
+                    "can_view": {
+                        "type": "boolean"
+                    },
+                    "can_add": {
+                        "type": "boolean"
+                    },
+                    "can_edit": {
+                        "type": "boolean"
+                    },
+                    "can_delete": {
+                        "type": "boolean"
+                    },
+                    "can_print": {
+                        "type": "boolean"
+                    },
+                    "can_pdf": {
+                        "type": "boolean"
+                    },
+                    "can_excel": {
+                        "type": "boolean"
+                    },
+                    "can_approve": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "can_add",
+                    "can_approve",
+                    "can_delete",
+                    "can_edit",
+                    "can_excel",
+                    "can_pdf",
+                    "can_print",
+                    "can_view"
+                ]
+            },
+            "SessionContextChoice": {
+                "type": "object",
+                "properties": {
+                    "profcen_cd": {
+                        "type": "string"
+                    },
+                    "financial_year": {
+                        "type": "string",
+                        "description": "The token claim, e.g. \"04/2026-03/2027\""
+                    }
+                },
+                "required": [
+                    "financial_year",
+                    "profcen_cd"
+                ]
+            },
+            "SwitchContextChoices": {
+                "type": "object",
+                "properties": {
+                    "current": {
+                        "$ref": "#/components/schemas/SessionContextChoice"
+                    },
+                    "eligible_profit_centers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProfitCentreChoice"
+                        }
+                    },
+                    "financial_years": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FinancialYearChoice"
+                        }
+                    }
+                },
+                "required": [
+                    "current",
+                    "eligible_profit_centers",
+                    "financial_years"
+                ]
+            },
+            "SwitchContextRequestRequest": {
+                "type": "object",
+                "properties": {
+                    "profcen_cd": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3
+                    },
+                    "financial_year": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The FROM_DATE of the year, e.g. 04/2025",
+                        "maxLength": 7
+                    }
+                },
+                "required": [
+                    "financial_year",
+                    "profcen_cd"
+                ]
+            },
+            "ErrorEnvelope": {
+                "type": "object",
+                "required": [
+                    "ok",
+                    "error"
+                ],
+                "properties": {
+                    "ok": {
+                        "type": "boolean",
+                        "enum": [
+                            false
+                        ]
+                    },
+                    "error": {
+                        "type": "object",
+                        "required": [
+                            "code",
+                            "message",
+                            "details",
+                            "request_id"
+                        ],
+                        "properties": {
+                            "code": {
+                                "type": "string"
+                            },
+                            "message": {
+                                "type": "string"
+                            },
+                            "details": {
+                                "type": "object",
+                                "additionalProperties": true
+                            },
+                            "request_id": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "jwtAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+# Development and test tooling. The product's requirements-dev.txt was not supplied; these are current releases.
+-r requirements.txt
+pytest==9.2.0
+pytest-django==4.14.0
+ruff==0.17.6
+pre-commit==4.7.0

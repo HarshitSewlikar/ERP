@@ -1,0 +1,15 @@
+# Runtime dependencies. Versions are the product's exact pins (docs/reference/product-requirements.txt),
+# limited to the stack of section 4.2 plus Excel/PDF output for reports.
+Django==5.2.17
+djangorestframework==3.18.2
+djangorestframework-simplejwt==5.5.1
+PyJWT==2.15.1
+django-cors-headers==4.3.1
+django-filter==24.1
+drf-spectacular==0.30.0
+mssql-django==1.7
+pyodbc==5.2.0
+python-dotenv==1.2.2
+python-dateutil==2.8.2
+openpyxl==3.1.5
+reportlab==4.4.4

@@ -1,0 +1,26 @@
+# Local hooks only, so they run offline with the project's pinned tools.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (backend)
+        entry: backend/.venv/Scripts/ruff.exe check --force-exclude
+        language: system
+        types: [python]
+        files: ^backend/
+      - id: ruff-format
+        name: ruff format (backend)
+        entry: backend/.venv/Scripts/ruff.exe format --check --force-exclude
+        language: system
+        types: [python]
+        files: ^backend/
+      - id: no-env-files
+        name: no .env files committed (house rule 15)
+        entry: .env files must not be committed
+        language: fail
+        files: (^|/)\.env$
+      - id: no-database-backups
+        name: no database files committed
+        entry: database files must not be committed
+        language: fail
+        files: \.(bak|mdf|ldf)$
