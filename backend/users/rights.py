@@ -242,6 +242,6 @@ def form_rights(user: User, unit: str, module: str, form_name: str) -> Rights:
 
 def can_reach_module(user: User, unit: str, module: str) -> bool:
     """Any View right in the module (the module gate and the hub tiles, 4.5 / 4.6). View on the root row alone
-    does not count: 6.4 takes MIS away by removing View on 9001 while VIEWER keeps View on the root 9000."""
+    does not count: 6.4 takes MIS away by removing View on the MIS screen while the role keeps View on the root."""
     rights = rights_map(user, unit)
     return any(rights.get(menu_id, NOTHING).can_view for menu_id in menu_index().module_menus(module))

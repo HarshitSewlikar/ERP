@@ -1,23 +1,44 @@
 import { createBrowserRouter } from 'react-router'
 
 import { setUnauthorizedHandler } from '../lib/api/client'
+import { adminRoute } from '../router/admin.routes'
+import type { RouteHandle } from '../router/handle'
+import { materialsRoute } from '../router/materials.routes'
+import { misRoute } from '../router/mis.routes'
+import { salesRoute } from '../router/sales.routes'
 import { NotFound } from './NotFound'
-import { RequireAuth } from './RequireAuth'
+import { RequireAccess } from './RequireAccess'
 
 export const router = createBrowserRouter([
   {
     path: '/login',
-    handle: { auth: false },
+    handle: { auth: false } satisfies RouteHandle,
     lazy: async () => ({ Component: (await import('../features/auth/LoginPage')).LoginPage }),
   },
   {
-    Component: RequireAuth,
+    path: '/',
+    handle: { auth: false } satisfies RouteHandle,
+    lazy: async () => ({ Component: (await import('../features/hub/HubPage')).HubPage }),
+  },
+  adminRoute,
+  materialsRoute,
+  salesRoute,
+  misRoute,
+  {
+    path: '/:module',
+    Component: RequireAccess,
+    handle: { auth: true } satisfies RouteHandle,
     children: [
       {
         index: true,
-        handle: { auth: true },
         lazy: async () => ({
-          Component: (await import('../features/hub/SignedInPage')).SignedInPage,
+          Component: (await import('../features/shell/ModulePage')).ModulePage,
+        }),
+      },
+      {
+        path: '*',
+        lazy: async () => ({
+          Component: (await import('../features/shell/ModulePage')).ModulePage,
         }),
       },
     ],

@@ -1,5 +1,46 @@
 """drf-spectacular post-processing: the published schema shows the envelope the API really sends."""
 
+import re
+
+from drf_spectacular.openapi import AutoSchema
+from drf_spectacular.utils import extend_schema
+from rest_framework import serializers
+
+
+class PathSchema(AutoSchema):
+    """Operation ids include the path, so one view mounted twice does not collide."""
+
+    def get_operation_id(self):
+        token = re.sub(r"[^A-Za-z0-9]+", "_", self.path).strip("_")
+        return f"{token}_{self.method.lower()}"
+
+
+class JsonDocument(serializers.Serializer):
+    """A JSON object whose fields are checked in the service, not in a serializer."""
+
+    class Meta:
+        ref_name = "JsonDocument"
+
+
+def documented(tag: str):
+    """Publish an APIView. Each method gets its own operation id so list and detail do not collide."""
+
+    def wrap(cls):
+        for name in ("get", "post", "patch", "delete"):
+            func = cls.__dict__.get(name)
+            if func is None:
+                continue
+            request = None if name in {"get", "delete"} else JsonDocument
+            wrapped = extend_schema(
+                tags=[tag],
+                request=request,
+                responses={200: JsonDocument, 201: JsonDocument, 204: None},
+            )(func)
+            setattr(cls, name, wrapped)
+        return cls
+
+    return wrap
+
 ERROR_SCHEMA = {
     "type": "object",
     "required": ["ok", "error"],

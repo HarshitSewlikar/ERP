@@ -27,6 +27,13 @@ frontend/playwright-report/
 frontend/test-results/
 *.tsbuildinfo
 
+
+dist/
+build/
+
+.idea/
+.vscode/
+
 # Database files never belong in the repository
 *.bak
 *.mdf

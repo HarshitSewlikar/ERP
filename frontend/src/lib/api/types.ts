@@ -15,5 +15,20 @@ export type Me = Schemas['Me']
 export type MyRights = Schemas['MyRights']
 export type RightsFlags = Schemas['RightsFlags']
 export type ChangePasswordRequest = Schemas['ChangePasswordRequestRequest']
+export type ModuleTile = Schemas['ModuleTile']
+export type MenuTree = Schemas['MenuTree']
+export type Epochs = Schemas['Epochs']
+export type CompanyName = Schemas['CompanyName']
+
+/** The menu tree repeats. The generated schema types `children` as open objects, so the recursion is named here. */
+export type MenuNode = {
+  menu_id: number
+  menu_name: string
+  route_path: string
+  is_report: boolean
+  form_name: string
+  permissions: RightsFlags
+  children: MenuNode[]
+}
 
 export type Envelope<T> = { ok: true; data: T; meta: Record<string, unknown> }

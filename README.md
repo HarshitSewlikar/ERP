@@ -21,8 +21,8 @@ python manage.py runserver                                    # http://localhost
 cd ..\frontend; npm install; npm run dev                      # http://localhost:5173 (proxies /api to :8000)
 ```
 
-Sign in with any demo user from section 5.3 (password `Train@2026`). The access token is held in memory, so a page
-reload signs you out until token refresh arrives in Milestone 2.
+Sign in with any demo user from section 5.3 (password `Train@2026`). The access token is held in memory; the refresh
+cookie renews it. How each module behaves is in `docs/modules/`.
 
 ## Checks
 
@@ -40,6 +40,4 @@ After a live smoke run, reset the review database again: sign-in writes login ev
 - The schema belongs to the database. Every model is `managed = False`; `migrate` and `makemigrations` refuse to run.
 - Unit and financial year come only from the signed-in session, never from the request.
 - Raw SQL is parameterised (`core.db`).
-- Secrets live in `backend/.env`, which is git-ignored.
-"# ERP" 
-"# ERP" 
+- Secrets live in `backend/.env`, which is git-ignored. 

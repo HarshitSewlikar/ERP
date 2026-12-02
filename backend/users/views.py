@@ -1,4 +1,5 @@
 from drf_spectacular.utils import extend_schema
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -6,8 +7,8 @@ from authentication.throttles import PasswordChangeThrottle
 from core import scoping
 from core.schema import ERROR_SCHEMA
 
+from . import navigation, rights, services
 from . import serializers as s
-from . import services
 
 _ERRORS = {code: ERROR_SCHEMA for code in (400, 401, 403, 429)}
 
@@ -47,3 +48,42 @@ class ChangePasswordView(APIView):
         data = body.validated_data
         services.change_password(request.user, data["current_password"], data["new_password"], data["confirm_password"])
         return Response(status=204)
+
+
+class ModuleCatalogueView(APIView):
+    authentication_classes: list = []
+    permission_classes = [AllowAny]
+
+    @extend_schema(
+        tags=["users"], summary="Every module, name and route only", responses={200: s.ModuleTile(many=True)}
+    )
+    def get(self, request):
+        return Response(navigation.catalogue())
+
+
+class MyModulesView(APIView):
+    @extend_schema(
+        tags=["users"],
+        summary="The modules I can open in this session",
+        responses={200: s.ModuleTile(many=True), **_ERRORS},
+    )
+    def get(self, request):
+        return Response(navigation.my_modules(request.user, scoping.session_profcen(request)))
+
+
+class MenuTreeView(APIView):
+    @extend_schema(
+        tags=["users"],
+        summary="One module's menu tree with the eight rights",
+        responses={200: s.MenuTree, **_ERRORS},
+    )
+    def get(self, request):
+        module = request.query_params.get("module", "")
+        return Response(navigation.menu_tree(request.user, scoping.session_profcen(request), module))
+
+
+class EpochsView(APIView):
+    @extend_schema(tags=["users"], summary="The menu and rights version", responses={200: s.Epochs, **_ERRORS})
+    def get(self, request):
+        scoping.session_profcen(request)
+        return Response({"menus": rights.rights_epoch()})

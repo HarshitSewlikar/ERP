@@ -70,6 +70,33 @@ class Me(serializers.Serializer):
     feature_flags = serializers.DictField(child=serializers.BooleanField())
 
 
+class ModuleTile(serializers.Serializer):
+    module = serializers.CharField()
+    name = serializers.CharField()
+    route = serializers.CharField()
+    menu_id = serializers.IntegerField()
+
+
+class MenuNodeOut(serializers.Serializer):
+    menu_id = serializers.IntegerField()
+    menu_name = serializers.CharField()
+    route_path = serializers.CharField()
+    is_report = serializers.BooleanField()
+    form_name = serializers.CharField()
+    permissions = RightsFlags()
+    children = serializers.ListField(child=serializers.DictField())
+
+
+class MenuTree(serializers.Serializer):
+    module = serializers.CharField()
+    module_root_menu_id = serializers.IntegerField()
+    menus = MenuNodeOut(many=True)
+
+
+class Epochs(serializers.Serializer):
+    menus = serializers.CharField(help_text="Changes when menus, rights, roles or users change")
+
+
 class ChangePasswordRequest(serializers.Serializer):
     current_password = serializers.CharField(max_length=128, trim_whitespace=False)
     new_password = serializers.CharField(max_length=128, trim_whitespace=False)

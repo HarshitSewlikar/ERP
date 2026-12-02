@@ -53,8 +53,10 @@ def test_module_keys_compare_case_insensitively(api, sign_in):
 
 
 def test_superuser_passes_every_module(api, sign_in):
+    """The gate lets a superuser through. A real screen answers; an unknown path is 404, never 403."""
     sign_in("admin")
-    for path in ("/api/admin/users/", "/api/sales/x/", "/api/materials/x/", "/api/mis/"):
+    assert api.get("/api/admin/users/").status_code == 200
+    for path in ("/api/sales/x/", "/api/materials/x/", "/api/mis/"):
         assert api.get(path).status_code == 404
 
 
