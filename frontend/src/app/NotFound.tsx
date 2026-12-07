@@ -1,12 +1,19 @@
 import { Link } from 'react-router'
 
+import { EmptyState } from '../components/data/EmptyState'
+import { PublicFrame } from '../components/layout/PublicFrame'
+
 export function NotFound() {
   return (
-    <main className="mx-auto max-w-md space-y-3 px-4 py-16 text-center">
-      <h1 className="text-lg font-semibold">This page does not exist</h1>
-      <Link to="/" className="text-teal-700 underline dark:text-teal-400">
-        Go to the start page
-      </Link>
-    </main>
+    <PublicFrame title="Sanjeevani Mini">
+      <EmptyState>
+        <p className="text-base font-medium text-foreground">
+          This page does not exist
+        </p>
+        <Link to="/" className="inline-flex min-h-6 items-center text-primary underline hover:underline">
+          Back to the start page
+        </Link>
+      </EmptyState>
+    </PublicFrame>
   )
 }

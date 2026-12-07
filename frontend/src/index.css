@@ -1,7 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-background: 245 242 234;
+  --color-foreground: 16 24 32;
+  --color-surface: 255 253 248;
+  --color-surface-muted: 245 242 234;
+  --color-surface-foreground: 16 24 32;
+  --color-border: 217 210 195;
+  --color-muted-foreground: 107 98 87;
+  --color-primary: 15 92 99;
+  --color-primary-dark: 11 74 80;
+  --color-primary-foreground: 255 255 255;
+  --color-accent: 168 78 40;
+  --color-accent-foreground: 255 255 255;
+  --color-destructive: 179 38 30;
+  --color-destructive-foreground: 255 255 255;
+  --color-success: 79 107 85;
+  --color-warning: 138 90 0;
+}
+
+.dark {
+  --color-background: 11 20 22;
+  --color-foreground: 243 239 230;
+  --color-surface: 18 32 36;
+  --color-surface-muted: 11 20 22;
+  --color-surface-foreground: 243 239 230;
+  --color-border: 42 60 62;
+  --color-muted-foreground: 167 178 174;
+  --color-primary: 95 179 184;
+  --color-primary-dark: 121 199 203;
+  --color-primary-foreground: 11 20 22;
+  --color-accent: 227 161 121;
+  --color-accent-foreground: 11 20 22;
+  --color-destructive: 242 139 130;
+  --color-destructive-foreground: 11 20 22;
+  --color-success: 142 184 154;
+  --color-warning: 231 196 122;
+}
+
 body {
-  @apply bg-stone-100 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  @apply antialiased font-sans;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+}
+
+.sr-only-focusable:not(:focus) {
+  @apply sr-only;
+}
+
+.sr-only-focusable:focus {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  border-radius: 6px;
+  background: rgb(var(--color-surface));
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(var(--color-foreground));
+  box-shadow: 0 16px 32px -8px rgb(16 24 32 / 0.18);
+  border: 1px solid rgb(var(--color-border));
 }

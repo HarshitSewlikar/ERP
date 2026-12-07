@@ -9,7 +9,7 @@ import { useMe } from './api'
 import { SwitchContextForm } from './SwitchContextForm'
 
 const card =
-  'rounded-lg border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900'
+  'rounded-md border border-border bg-surface p-6 shadow-sm'
 
 /** Stands in for the hub until the menu endpoints exist (Milestone 3). */
 export function SignedInPage() {
@@ -35,12 +35,12 @@ export function SignedInPage() {
     <main className="mx-auto max-w-2xl space-y-6 px-4 py-10">
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold">{me.data?.company.name || 'Sanjeevani Mini'}</h1>
-          <p className="text-sm text-stone-500" aria-label="Session">
-            <span className="mr-2 rounded bg-stone-100 px-2 py-0.5 dark:bg-stone-800">
+          <h1 className="text-h1 text-foreground">{me.data?.company.name || 'Sanjeevani Mini'}</h1>
+          <p className="text-sm text-muted-foreground" aria-label="Session">
+            <span className="mr-2 rounded-sm border border-border bg-surface px-2 py-0.5 text-xs font-medium text-foreground">
               {unitName}
             </span>
-            <span className="rounded bg-stone-100 px-2 py-0.5 dark:bg-stone-800">
+            <span className="rounded-sm border border-border bg-surface px-2 py-0.5 text-xs font-medium text-foreground">
               FY {me.data?.session.fy_label ?? session.financial_year}
             </span>
           </p>
@@ -67,17 +67,17 @@ export function SignedInPage() {
 
       {switching && (
         <section className={card} aria-label="Switch unit or year">
-          <h2 className="mb-4 font-medium">Switch profit centre or financial year</h2>
+          <h2 className="mb-4 text-h2 text-foreground">Switch profit centre or financial year</h2>
           <SwitchContextForm userName={session.user_name} onDone={() => setSwitching(false)} />
         </section>
       )}
 
       <section className={card}>
-        <h2 className="mb-4 font-medium">You are signed in</h2>
+        <h2 className="mb-4 text-h2 text-foreground">You are signed in</h2>
         <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
           {facts.map(([label, value]) => (
             <div key={label} className="contents">
-              <dt className="text-stone-500">{label}</dt>
+              <dt className="text-overline text-muted-foreground">{label}</dt>
               <dd>{value}</dd>
             </div>
           ))}

@@ -25,6 +25,32 @@ export function isBuiltScreen(formName: string): boolean {
   return BUILT_FORMS.has(formName.trim().toUpperCase())
 }
 
+/** Paths that open a real screen. A dashboard figure with any other path is not a link. */
+const BUILT_ROUTES = new Set([
+  '/admin/admindashboard',
+  '/admin/usermanagement',
+  '/admin/rolemanagement',
+  '/admin/menumanagement',
+  '/admin/masters/profit-centres',
+  '/admin/masters/financial-years',
+  '/admin/masters/company',
+  '/admin/rightsmanagement',
+  '/admin/transactions/numbering',
+  '/admin/transactions/feature-switches',
+  '/admin/reports/users',
+  '/admin/reports/rights',
+  '/admin/reports/login-history',
+  '/admin/systemlogs',
+  '/materials/dashboard',
+  '/sales/dashboard',
+  '/mis',
+])
+
+export function isBuiltRoute(route: string): boolean {
+  const path = route.split('?')[0].replace(/\/$/, '') || '/'
+  return BUILT_ROUTES.has(path)
+}
+
 /**
  * show_unavailable_menus off: a non-superuser does not see a screen with no route.
  * Groups stay when a screen they can open sits under them (4.6, plan E-07).

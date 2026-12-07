@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 
 import { DataTable } from '../../components/data/DataTable'
 import { Dialog } from '../../components/data/Dialog'
-import { Alert, Button, TextField } from '../../components/form'
+import { ReasonDialog } from '../../components/data/ReasonDialog'
+import { PageHeader } from '../../components/layout/PageHeader'
+import { MetricCard } from '../dashboards/MetricCard'
+import { Alert, Busy, Button, Status, TextField } from '../../components/form'
 import { api } from '../../lib/api/client'
 import type { ApiError } from '../../lib/api/errors'
 import type { Envelope } from '../../lib/api/types'
@@ -33,6 +35,7 @@ export function AdminScreen({ formName }: { formName: string }) {
     return (
       <ReportsScreen
         title="User list"
+        formName="rptAdminUserList"
         path="/api/admin/reports/users/"
         filters={[
           { name: 'user_name', label: 'User name' },
@@ -45,6 +48,7 @@ export function AdminScreen({ formName }: { formName: string }) {
     return (
       <ReportsScreen
         title="Login history"
+        formName="rptAdminLoginHistory"
         path="/api/admin/reports/login-history/"
         filters={[
           { name: 'user_name', label: 'User name' },
@@ -58,6 +62,7 @@ export function AdminScreen({ formName }: { formName: string }) {
     return (
       <ReportsScreen
         title="Rights report"
+        formName="rptAdminRights"
         path="/api/admin/reports/rights/"
         filters={[
           { name: 'by', label: 'By (role, user or menu)' },
@@ -71,6 +76,7 @@ export function AdminScreen({ formName }: { formName: string }) {
     return (
       <ReportsScreen
         title="System logs"
+        formName="SystemLogs"
         path="/api/admin/system-logs/"
         filters={[
           { name: 'user_name', label: 'User' },
@@ -100,38 +106,42 @@ function Dashboard() {
       ).data.data,
   })
   if (query.isError) return <Alert>{(query.error as ApiError).message}</Alert>
-  if (!query.data) return <p className="text-sm text-stone-500">Loading the dashboard...</p>
+  if (!query.data) return <Busy>Loading the dashboard...</Busy>
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Admin dashboard</h1>
+      <PageHeader kicker="Administration" title="Dashboard" description="Roles, users and recently audited administrative changes." />
       <div className="grid gap-3 sm:grid-cols-3">
         {query.data.figures.map((figure) => (
-          <Link
+          <MetricCard
             key={figure.key}
-            to={figure.route || '.'}
-            className="rounded-lg border border-stone-200 bg-white p-4 hover:border-teal-700 dark:border-stone-800 dark:bg-stone-900"
-          >
-            <p className="text-sm text-stone-500">{figure.label}</p>
-            <p className="text-2xl font-semibold">{figure.value}</p>
-          </Link>
+            label={figure.label}
+            value={String(figure.value)}
+            href={figure.route || undefined}
+          />
         ))}
       </div>
+      <DataTable
+        caption="Roles"
+        rows={query.data.roles}
+        rowKey={(role) => role.role_name}
+        columns={[
+          { header: 'Role', cell: (role) => role.role_name },
+          { header: 'Users', align: 'end', cell: (role) => role.users },
+        ]}
+      />
       <section>
-        <h2 className="mb-2 font-medium">Roles</h2>
-        <ul className="text-sm">
-          {query.data.roles.map((role) => (
-            <li key={role.role_name}>
-              {role.role_name}: {role.users}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h2 className="mb-2 font-medium">Last 10 admin changes</h2>
-        <ul className="space-y-1 text-sm">
+        <h2 className="mb-2 text-h3 text-foreground">Last 10 admin changes</h2>
+        <ul className="space-y-2 text-sm">
           {query.data.recent_changes.map((change) => (
-            <li key={`${change.at}-${change.target_label}`}>
-              {change.actor_name} {change.action} {change.target_label}: {change.reason}
+            <li
+              key={`${change.at}-${change.target_label}`}
+              className="rounded-md border border-border bg-surface p-3"
+            >
+              <p className="text-sm text-muted-foreground">{change.at}</p>
+              <p>
+                {change.actor_name} {change.action} {change.target_label}
+              </p>
+              <p>{change.reason}</p>
             </li>
           ))}
         </ul>
@@ -161,10 +171,14 @@ function SwitchesScreen() {
   const [reason, setReason] = useState('')
   const [error, setError] = useState('')
   if (query.isError) return <Alert>{query.error.message}</Alert>
-  if (!query.data) return <p className="text-sm text-stone-500">Loading...</p>
+  if (!query.data) return <Busy>Loading switches...</Busy>
 
   async function save() {
     if (!editing) return
+    if (reason.trim().length < 3) {
+      setError('Give a reason of at least 3 characters.')
+      return
+    }
     setError('')
     try {
       if (kind === 'flag') {
@@ -189,7 +203,7 @@ function SwitchesScreen() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Feature switches</h1>
+      <PageHeader title="Feature switches" />
       <DataTable
         caption="Feature flags"
         rowKey={(row) => row.id}
@@ -199,10 +213,11 @@ function SwitchesScreen() {
           { header: 'Unit', cell: (row) => row.profcen_cd || 'All' },
           { header: 'On', cell: (row) => (row.enabled ? 'Yes' : 'No') },
           {
-            header: '',
+            header: 'Action',
             cell: (row) => (
               <Button
                 type="button"
+                size="sm"
                 variant="secondary"
                 onClick={() => {
                   setKind('flag')
@@ -224,10 +239,11 @@ function SwitchesScreen() {
           { header: 'Key', cell: (row) => row.key },
           { header: 'Value', cell: (row) => row.value },
           {
-            header: '',
+            header: 'Action',
             cell: (row) => (
               <Button
                 type="button"
+                size="sm"
                 variant="secondary"
                 onClick={() => {
                   setKind('policy')
@@ -243,15 +259,30 @@ function SwitchesScreen() {
         ]}
       />
       {editing && (
-        <Dialog title="Reason for the change" onClose={() => setEditing(null)}>
+        <Dialog
+          title="Reason for the change"
+          onClose={() => setEditing(null)}
+          footer={
+            <>
+              <Button type="button" variant="secondary" onClick={() => setEditing(null)}>
+                Cancel
+              </Button>
+              <Button type="button" onClick={() => void save()}>
+                Save
+              </Button>
+            </>
+          }
+        >
           {error && <Alert>{error}</Alert>}
           {kind === 'policy' && (
             <TextField label="Value" value={value} onChange={(event) => setValue(event.target.value)} />
           )}
-          <TextField label="Reason" value={reason} onChange={(event) => setReason(event.target.value)} />
-          <Button type="button" className="mt-3" onClick={() => void save()}>
-            Save
-          </Button>
+          <TextField
+            label="Reason"
+            value={reason}
+            hint="At least 3 characters."
+            onChange={(event) => setReason(event.target.value)}
+          />
         </Dialog>
       )}
     </div>
@@ -261,16 +292,20 @@ function SwitchesScreen() {
 function NumberingScreen() {
   const query = useAdminQuery<Series[]>('/api/admin/numbering/')
   const write = useAdminWrite()
-  const [reason, setReason] = useState('')
   const [next, setNext] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
+  const [saved, setSaved] = useState('')
+  const [pending, setPending] = useState<null | { title: string; body: Record<string, string> }>(null)
   if (query.isError) return <Alert>{query.error.message}</Alert>
-  const rows = query.data ?? []
+  if (!query.data) return <Busy>Loading number series...</Busy>
+  const rows = query.data
 
-  async function post(body: Record<string, string>) {
+  async function post(body: Record<string, string>, reason: string) {
     setError('')
+    setSaved('')
     try {
       await write.mutateAsync({ method: 'post', path: '/api/admin/numbering/', body: { ...body, reason } })
+      setSaved('Saved.')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The change failed.')
     }
@@ -278,12 +313,23 @@ function NumberingScreen() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Document numbering</h1>
-      <TextField label="Reason" value={reason} onChange={(event) => setReason(event.target.value)} />
+      <PageHeader
+        title="Document numbering"
+        actions={
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={write.isPending}
+            onClick={() =>
+              setPending({ title: "Create next year's rows", body: { action: 'copy_next_year' } })
+            }
+          >
+            Create next year's rows
+          </Button>
+        }
+      />
       {error && <Alert>{error}</Alert>}
-      <Button type="button" variant="secondary" onClick={() => void post({ action: 'copy_next_year' })}>
-        Create next year's rows
-      </Button>
+      {saved && <Status>{saved}</Status>}
       <DataTable
         caption="Number series"
         rowKey={(row) => `${row.register}-${row.document}-${row.doc_type}`}
@@ -299,23 +345,28 @@ function NumberingScreen() {
             cell: (row) => {
               const key = `${row.register}:${row.document}:${row.doc_type}`
               return (
-                <span className="flex gap-2">
+                <span className="flex flex-wrap items-center gap-2">
                   <input
                     aria-label={`New last number for ${row.document}`}
-                    className="w-28 rounded border border-stone-300 px-2 py-1 dark:border-stone-700 dark:bg-stone-900"
+                    className="w-28 rounded border border-border px-2 py-1"
                     value={next[key] ?? ''}
                     onChange={(event) => setNext({ ...next, [key]: event.target.value })}
                   />
                   <Button
                     type="button"
+                    size="sm"
                     variant="secondary"
+                    disabled={write.isPending}
                     onClick={() =>
-                      void post({
-                        action: 'move',
-                        register: row.register,
-                        document: row.document,
-                        doc_type: row.doc_type,
-                        last_no: next[key] ?? '',
+                      setPending({
+                        title: `Move ${row.document}`,
+                        body: {
+                          action: 'move',
+                          register: row.register,
+                          document: row.document,
+                          doc_type: row.doc_type,
+                          last_no: next[key] ?? '',
+                        },
                       })
                     }
                   >
@@ -323,13 +374,18 @@ function NumberingScreen() {
                   </Button>
                   <Button
                     type="button"
+                    size="sm"
                     variant="secondary"
+                    disabled={write.isPending}
                     onClick={() =>
-                      void post({
-                        action: 'close',
-                        register: row.register,
-                        document: row.document,
-                        doc_type: row.doc_type,
+                      setPending({
+                        title: `Close ${row.document}`,
+                        body: {
+                          action: 'close',
+                          register: row.register,
+                          document: row.document,
+                          doc_type: row.doc_type,
+                        },
                       })
                     }
                   >
@@ -341,6 +397,16 @@ function NumberingScreen() {
           },
         ]}
       />
+      {pending && (
+        <ReasonDialog
+          title={pending.title}
+          onClose={() => setPending(null)}
+          onConfirm={(reason) => {
+            void post(pending.body, reason)
+            setPending(null)
+          }}
+        />
+      )}
     </div>
   )
 }

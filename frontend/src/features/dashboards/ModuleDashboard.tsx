@@ -1,13 +1,18 @@
-import { Link } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 
-import { Alert } from '../../components/form'
+import { DataTable } from '../../components/data/DataTable'
+import { PageHeader } from '../../components/layout/PageHeader'
+import { Alert, Busy } from '../../components/form'
+import { isBuiltRoute } from '../../lib/screens'
 import { api } from '../../lib/api/client'
 import type { ApiError } from '../../lib/api/errors'
 import type { Envelope } from '../../lib/api/types'
 import { sessionKey, useSession } from '../../lib/auth/session'
 import { Bars } from './Bars'
 import { showNumber } from './format'
+import { MetricCard } from './MetricCard'
+
+const chartCard = 'rounded-md border border-border bg-surface p-4'
 
 type Figure = {
   key: string
@@ -29,66 +34,52 @@ export function ModuleDashboard({ title, path }: { title: string; path: string }
     queryFn: async () => (await api.get<Envelope<Body>>(path)).data.data,
   })
   if (query.isError) return <Alert>{(query.error as ApiError).message}</Alert>
-  if (!query.data) return <p className="text-sm text-stone-500">Loading the dashboard...</p>
+  if (!query.data) return <Busy>Loading the dashboard...</Busy>
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">{title}</h1>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <PageHeader kicker="Dashboard" title={title} />
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {query.data.figures.map((figure) => (
-          <Link
+          <MetricCard
             key={figure.key}
-            to={figure.route || '.'}
-            className="rounded-lg border border-stone-200 bg-white p-4 hover:border-teal-700 dark:border-stone-800 dark:bg-stone-900"
-          >
-            <p className="text-sm text-stone-500">{figure.label}</p>
-            {figure.format === 'compare' ? (
-              <p className="text-2xl font-semibold">
-                {showNumber(figure.current ?? 0, 'money')}
-                <span className="ml-2 text-base font-normal text-stone-500">
-                  last month {showNumber(figure.previous ?? 0, 'money')}
-                </span>
-              </p>
-            ) : (
-              <p className="text-2xl font-semibold">{showNumber(figure.value ?? 0, figure.format)}</p>
-            )}
-          </Link>
+            label={figure.label}
+            value={
+              figure.format === 'compare'
+                ? showNumber(figure.current ?? 0, 'money')
+                : showNumber(figure.value ?? 0, figure.format)
+            }
+            detail={
+              figure.format === 'compare'
+                ? `Last month ${showNumber(figure.previous ?? 0, 'money')}`
+                : undefined
+            }
+            href={figure.route && isBuiltRoute(figure.route) ? figure.route : undefined}
+          />
         ))}
       </div>
       {query.data.charts.map((chart) => (
-        <section key={chart.key} className="rounded-lg border border-stone-200 p-4 dark:border-stone-800">
-          <h2 className="mb-2 font-medium">{chart.label}</h2>
-          <Bars series={chart.series} />
+        <section key={chart.key} className={chartCard}>
+          <h2 className="mb-3 text-h3 text-foreground">{chart.label}</h2>
+          <Bars label={chart.label} series={chart.series} />
         </section>
       ))}
-      {query.data.tables.map((table) => (
-        <section key={table.key}>
-          <h2 className="mb-2 font-medium">{table.label}</h2>
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-sm">
-              <thead>
-                <tr>
-                  {table.columns.map((column) => (
-                    <th key={column} className="px-2 py-1 text-left">
-                      {column}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row, index) => (
-                  <tr key={index}>
-                    {row.map((cell, cellIndex) => (
-                      <td key={cellIndex} className="px-2 py-1">
-                        {cellText(cell)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ))}
+      {query.data.tables.map((table) => {
+        const records = table.rows.map((row) =>
+          Object.fromEntries(table.columns.map((column, index) => [column, cellText(row[index])])),
+        )
+        return (
+          <DataTable
+            key={table.key}
+            caption={table.label}
+            rows={records}
+            rowKey={(row) => table.columns.map((column) => row[column]).join('|')}
+            columns={table.columns.map((column) => ({
+              header: column,
+              cell: (row: Record<string, string>) => row[column],
+            }))}
+          />
+        )
+      })}
     </div>
   )
 }

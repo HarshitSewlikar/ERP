@@ -19,9 +19,17 @@ async function fetchRights(): Promise<MyRights> {
   return (await api.get<Envelope<MyRights>>('/api/users/me/rights/')).data.data
 }
 
-/** The eight flags for one form in the session unit (section 4.8). */
-export function useRights(formName: string): RightsFlags {
-  return useRightsState(formName).flags
+export type GatedRights = RightsFlags & { ready: boolean }
+
+/** The eight flags for one form in the session unit (section 4.8). `ready` is false while they load. */
+export function useRights(formName: string): GatedRights {
+  const { flags, ready } = useRightsState(formName)
+  return { ...flags, ready }
+}
+
+/** Show an action while rights are still loading. Hide it only after a loaded denial. */
+export function permit(rights: { ready: boolean }, allowed: boolean): boolean {
+  return !rights.ready || allowed
 }
 
 export function useRightsState(formName: string): { flags: RightsFlags; ready: boolean } {
@@ -30,6 +38,7 @@ export function useRightsState(formName: string): { flags: RightsFlags; ready: b
     queryKey: [...sessionKey(session), 'rights'],
     queryFn: fetchRights,
     enabled: session !== null,
+    staleTime: 5 * 60 * 1000,
   })
   const key = formName.trim().toUpperCase()
   return { flags: query.data?.forms[key] ?? NOTHING(), ready: query.isSuccess }

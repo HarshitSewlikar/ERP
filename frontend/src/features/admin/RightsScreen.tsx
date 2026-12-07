@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
-import { Alert, Button, SelectField, TextField } from '../../components/form'
+import { FilterBar } from '../../components/data/FilterBar'
+import { PageHeader } from '../../components/layout/PageHeader'
+import { Alert, Busy, Button, SelectField, Status, TextField } from '../../components/form'
+import { useMedia } from '../../lib/useMedia'
 import { api } from '../../lib/api/client'
 import type { Envelope } from '../../lib/api/types'
 import { sessionKey, useSession } from '../../lib/auth/session'
@@ -39,9 +42,14 @@ export function RightsScreen() {
   const [draft, setDraft] = useState<MenuRow[] | null>(null)
   const [error, setError] = useState('')
   const [because, setBecause] = useState<string[]>([])
-  const ready = Boolean((subject === 'user' ? userId : roleId) && module && unit)
+  const [saved, setSaved] = useState('')
+  const [menuQuery, setMenuQuery] = useState('')
+  const wide = useMedia('(min-width: 768px)')
+  const chosenRole = roleId || (roles.data?.[0] ? String(roles.data[0].id) : '')
+  const chosenModule = module || modules.data?.[0]?.module || ''
+  const ready = Boolean((subject === 'user' ? userId : chosenRole) && chosenModule && unit)
   const path = ready
-    ? `/api/admin/rights/grid/?subject=${subject}&role_id=${roleId}&user_id=${userId}&module=${module}&unit=${encodeURIComponent(unit)}`
+    ? `/api/admin/rights/grid/?subject=${subject}&role_id=${chosenRole}&user_id=${userId}&module=${chosenModule}&unit=${encodeURIComponent(unit)}`
     : ''
   const grid = useQuery({
     queryKey: [...sessionKey(session), 'admin', path],
@@ -49,6 +57,9 @@ export function RightsScreen() {
     enabled: ready,
   })
   const rows = draft ?? grid.data?.menus ?? []
+  const shown = rows.filter((row) =>
+    row.menu_name.toLowerCase().includes(menuQuery.trim().toLowerCase()),
+  )
 
   function setFlag(menuId: number, name: FlagName, checked: boolean) {
     setDraft(
@@ -78,21 +89,23 @@ export function RightsScreen() {
 
   async function save() {
     setError('')
+    setSaved('')
     try {
       await write.mutateAsync({
         method: 'post',
         path: '/api/admin/rights/grid/',
         body: {
           subject,
-          role_id: Number(roleId || grid.data?.role_id || 0),
+          role_id: Number(chosenRole || grid.data?.role_id || 0),
           user_id: userId ? Number(userId) : undefined,
-          module,
+          module: chosenModule,
           unit,
           menus: rows,
           reason,
         },
       })
       setDraft(null)
+      setSaved('Saved.')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The save failed.')
     }
@@ -108,20 +121,49 @@ export function RightsScreen() {
     }
   }
 
-  async function explain(menuId: number) {
+  async function explain(menuId: number, menuName: string) {
     if (!userId) return
+    if (unit === 'all') {
+      setBecause([`Choose one unit to explain ${menuName}.`])
+      return
+    }
     const body = await (
       await api.get<Envelope<{ because: string[] }>>(
-        `/api/admin/rights/explain/?user_id=${userId}&menu_id=${menuId}&unit=${encodeURIComponent(unit === 'all' ? '' : unit)}`,
+        `/api/admin/rights/explain/?user_id=${userId}&menu_id=${menuId}&unit=${encodeURIComponent(unit)}`,
       )
     ).data.data
-    setBecause(body.because)
+    setBecause([`${menuName}:`, ...body.because])
   }
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Rights management</h1>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <PageHeader
+        title="Rights management"
+        actions={
+          <>
+            <Button type="button" onClick={() => void save()} disabled={!ready || write.isPending}>
+              Save
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={!grid.data?.snapshot_id}
+              onClick={() =>
+                void extra('/api/admin/rights/undo/', {
+                  subject,
+                  role_id: Number(chosenRole || grid.data?.role_id || 0),
+                  user_id: userId ? Number(userId) : undefined,
+                  module: chosenModule,
+                  reason,
+                })
+              }
+            >
+              Undo
+            </Button>
+          </>
+        }
+      />
+      <FilterBar>
         <SelectField
           label="Whose rights"
           value={subject}
@@ -136,7 +178,7 @@ export function RightsScreen() {
         />
         <SelectField
           label="Role"
-          value={roleId}
+          value={chosenRole}
           onChange={(event) => {
             setRoleId(event.target.value)
             setDraft(null)
@@ -145,7 +187,7 @@ export function RightsScreen() {
         />
         <SelectField
           label="Module"
-          value={module}
+          value={chosenModule}
           onChange={(event) => {
             setModule(event.target.value)
             setDraft(null)
@@ -167,7 +209,10 @@ export function RightsScreen() {
             })),
           ]}
         />
-      </div>
+        {ready && (
+          <TextField label="Find a menu" value={menuQuery} onChange={(event) => setMenuQuery(event.target.value)} />
+        )}
+      </FilterBar>
       {subject === 'user' && (
         <div className="flex flex-wrap items-end gap-3">
           <TextField label="Find a user" value={userQuery} onChange={(event) => setUserQuery(event.target.value)} />
@@ -185,9 +230,59 @@ export function RightsScreen() {
           />
         </div>
       )}
+      {grid.isLoading && <Busy>Loading the rights...</Busy>}
       {error && <Alert>{error}</Alert>}
+      {saved && <Status>{saved}</Status>}
       {grid.isError && <Alert>{grid.error.message}</Alert>}
-      {ready && (
+      {ready && !wide && (
+        <div className="space-y-2">
+          {shown.map((row) => (
+            <article key={row.menu_id} className="rounded-sm border border-border p-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-medium">{row.menu_name}</h2>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4"
+                    checked={row.flags.view}
+                    disabled={grid.data?.editable === false}
+                    onChange={(event) => setFlag(row.menu_id, 'view', event.target.checked)}
+                  />
+                  View
+                </label>
+              </div>
+              <details className="mt-2 text-sm">
+                <summary>Other rights</summary>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {FLAG_NAMES.filter((name) => name !== 'view').map((name) => (
+                    <label key={name} className="flex items-center gap-2 capitalize">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4"
+                        checked={row.flags[name]}
+                        disabled={grid.data?.editable === false}
+                        onChange={(event) => setFlag(row.menu_id, name, event.target.checked)}
+                      />
+                      {name}
+                    </label>
+                  ))}
+                </div>
+              </details>
+              {subject === 'user' && (
+                <button
+                  type="button"
+                  className="mt-2 text-sm underline disabled:text-muted-foreground"
+                  disabled={unit === 'all'}
+                  onClick={() => void explain(row.menu_id, row.menu_name)}
+                >
+                  Explain {row.menu_name}
+                </button>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+      {ready && wide && (
         <div className="overflow-x-auto">
           <table className="min-w-full text-sm">
             <caption className="sr-only">Rights</caption>
@@ -202,11 +297,16 @@ export function RightsScreen() {
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {shown.map((row) => (
                 <tr key={row.menu_id}>
-                  <th className="px-2 py-1 text-left font-normal" style={{ paddingLeft: row.level * 12 }}>
+                  <th className={`sticky left-0 z-10 border-r border-border bg-surface px-2 py-1 text-left font-normal text-muted-foreground pl-${Math.min(row.level, 3) * 3}`}>
                     {subject === 'user' ? (
-                      <button type="button" className="underline" onClick={() => void explain(row.menu_id)}>
+                      <button
+                        type="button"
+                        className="underline disabled:text-muted-foreground"
+                        disabled={unit === 'all'}
+                        onClick={() => void explain(row.menu_id, row.menu_name)}
+                      >
                         {row.menu_name}
                       </button>
                     ) : (
@@ -216,6 +316,7 @@ export function RightsScreen() {
                   {FLAG_NAMES.map((name) => (
                     <td key={name} className="px-2 py-1">
                       <input
+                        className="h-4 w-4"
                         type="checkbox"
                         aria-label={`${row.menu_name} ${name}`}
                         checked={row.flags[name]}
@@ -237,27 +338,8 @@ export function RightsScreen() {
           ))}
         </ul>
       )}
-      <TextField label="Reason" value={reason} onChange={(event) => setReason(event.target.value)} />
+      <TextField label="Reason" hint="At least 3 characters." value={reason} onChange={(event) => setReason(event.target.value)} />
       <div className="flex flex-wrap gap-2">
-        <Button type="button" onClick={() => void save()} disabled={!ready || write.isPending}>
-          Save
-        </Button>
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={!grid.data?.snapshot_id}
-          onClick={() =>
-            void extra('/api/admin/rights/undo/', {
-              subject,
-              role_id: Number(roleId || grid.data?.role_id || 0),
-              user_id: userId ? Number(userId) : undefined,
-              module,
-              reason,
-            })
-          }
-        >
-          Undo
-        </Button>
         {subject === 'user' && (
           <Button
             type="button"

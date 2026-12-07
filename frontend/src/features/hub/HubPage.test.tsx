@@ -100,6 +100,7 @@ describe('the hub', () => {
     expect(
       await screen.findByRole('heading', { name: 'Demo Engineering Pvt Ltd' }),
     ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login')
     expect(screen.getByRole('link', { name: /Sales/ })).toHaveAttribute(
       'href',
       '/login?next=%2Fsales',

@@ -1,8 +1,23 @@
 import type { MenuNode } from '../../lib/api/types'
+import { isBuiltRoute, isBuiltScreen } from '../../lib/screens'
+
+function normalisePath(path: string): string {
+  const trimmed = path.trim()
+  return trimmed === '/' ? '/' : trimmed.replace(/\/+$/, '')
+}
 
 export function menuHref(moduleRoute: string, node: MenuNode): string {
-  if (node.route_path.startsWith('/')) return node.route_path
-  return `${moduleRoute}/menu/${node.menu_id}`
+  const base = normalisePath(moduleRoute)
+  const path = normalisePath(node.route_path)
+  const built = isBuiltRoute(path) || isBuiltScreen(node.form_name)
+
+  if (!path || path === '/') return `${base}/menu/${node.menu_id}`
+  if (path === base) return built ? path : `${base}/menu/${node.menu_id}`
+  if (path.startsWith('/')) {
+    if (built || path.startsWith(`${base}/`)) return path
+    return `${base}/menu/${node.menu_id}`
+  }
+  return `${base}/${path}`
 }
 
 export function findMenu(

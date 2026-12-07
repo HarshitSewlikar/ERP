@@ -150,7 +150,7 @@ export function ContextStep({ credentials, choices, onBack, onSuccess }: Props) 
       />
 
       {mustChange && (
-        <fieldset className="space-y-4 rounded-md border border-amber-300 p-3 dark:border-amber-800">
+        <fieldset className="space-y-4 rounded-md border border-warning/40 bg-warning/5 p-3">
           <legend className="px-1 text-sm font-medium">
             Your password must be changed before you continue
           </legend>

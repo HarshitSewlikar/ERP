@@ -18,7 +18,7 @@ type Props = { userName: string; onDone: () => void }
 /** Section 4.4: another unit or year without signing in again; every cached screen is dropped. */
 export function SwitchContextForm({ userName, onDone }: Props) {
   const choices = useSwitchChoices(true)
-  if (choices.isPending) return <p className="text-sm text-stone-500">Loading the choices...</p>
+  if (choices.isPending) return <p className="text-sm text-muted-foreground">Loading the choices...</p>
   if (choices.isError) return <Alert>{choices.error.message}</Alert>
   return <SwitchForm choices={choices.data} userName={userName} onDone={onDone} />
 }

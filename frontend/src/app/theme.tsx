@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import { MoonIcon, SunIcon } from '../components/icons'
+
 const STORAGE_KEY = 'erp.theme'
 type Theme = 'light' | 'dark'
 
@@ -17,13 +19,16 @@ export function ThemeToggle() {
     localStorage.setItem(STORAGE_KEY, theme)
   }, [theme])
 
+  const label = theme === 'dark' ? 'Light theme' : 'Dark theme'
   return (
     <button
       type="button"
+      aria-pressed={theme === 'dark'}
+      aria-label={label}
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="rounded-md px-2 py-1 text-sm text-stone-600 hover:bg-stone-200 dark:text-stone-300 dark:hover:bg-stone-800"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-transparent text-muted-foreground hover:border-border hover:bg-background hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
     >
-      {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+      {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
     </button>
   )
 }

@@ -18,4 +18,16 @@ describe('landingPath', () => {
     expect(landingPath(routes, '/materials')).toBe('/')
     expect(landingPath(routes, '/')).toBe('/')
   })
+
+  it('falls back to hub when user holds multiple modules but next is none of them', () => {
+    expect(landingPath(['/admin', '/sales'], '/materials')).toBe('/')
+  })
+
+  it('returns the only module when next does not match any held route', () => {
+    expect(landingPath(['/sales'], '/login?next=/x')).toBe('/sales')
+  })
+
+  it('keeps a sub-route within an allowed module', () => {
+    expect(landingPath(['/sales'], '/sales/invoice/view')).toBe('/sales/invoice/view')
+  })
 })
