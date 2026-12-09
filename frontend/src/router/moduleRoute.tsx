@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router'
 
+import { RouteLoading } from '../components/layout/RouteLoading'
 import { RequireAccess } from '../app/RequireAccess'
 import type { RouteHandle } from './handle'
 
@@ -10,12 +11,17 @@ const page = async () => ({
 type ScreenRoute = { path: string; menuCode: string }
 
 /** One module's routes (section 4.8). A screen sets menuCode; any other path still opens from the menu table. */
-export function moduleRoute(module: string, screens: ScreenRoute[], indexMenuCode?: string): RouteObject {
+export function moduleRoute(
+  module: string,
+  screens: ScreenRoute[],
+  indexMenuCode?: string,
+): RouteObject {
   const moduleHandle = { auth: true, module } satisfies RouteHandle
   return {
     path: `/${module}`,
     Component: RequireAccess,
     handle: moduleHandle,
+    HydrateFallback: RouteLoading,
     children: [
       {
         index: true,

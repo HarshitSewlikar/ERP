@@ -57,10 +57,7 @@ export function AppShell({ moduleRoute, moduleName, menus, pathname, children }:
 
   return (
     <div className="min-h-screen bg-background">
-      <a
-        href="#main"
-        className="sr-only-focusable"
-      >
+      <a href="#main" className="sr-only-focusable">
         Skip to content
       </a>
       <Header
@@ -70,7 +67,12 @@ export function AppShell({ moduleRoute, moduleName, menus, pathname, children }:
       <div className="flex w-full">
         {showMenu && (
           <aside className="hidden w-60 shrink-0 border-r border-border bg-surface md:block">
-            <Sidebar moduleRoute={moduleRoute!} moduleName={moduleName} menus={menus!} pathname={pathname!} />
+            <Sidebar
+              moduleRoute={moduleRoute!}
+              moduleName={moduleName}
+              menus={menus!}
+              pathname={pathname!}
+            />
           </aside>
         )}
         <div className="min-w-0 flex-1">
@@ -88,13 +90,20 @@ export function AppShell({ moduleRoute, moduleName, menus, pathname, children }:
               </button>
             </div>
           )}
-          <main id="main" className="min-w-0 flex-1 px-4 py-6">{children}</main>
+          <main id="main" className="min-w-0 flex-1 px-4 py-6">
+            {children}
+          </main>
         </div>
       </div>
       {showMenu && menuOpen && (
         <div ref={drawer} id="module-menu-drawer" className="fixed inset-0 z-30 flex md:hidden">
           <aside className="h-full w-72 max-w-[85vw] overflow-auto bg-surface shadow-overlay">
-            <Sidebar moduleRoute={moduleRoute!} moduleName={moduleName} menus={menus!} pathname={pathname!} />
+            <Sidebar
+              moduleRoute={moduleRoute!}
+              moduleName={moduleName}
+              menus={menus!}
+              pathname={pathname!}
+            />
           </aside>
           <button
             type="button"

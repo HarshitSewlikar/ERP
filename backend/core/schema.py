@@ -41,6 +41,7 @@ def documented(tag: str):
 
     return wrap
 
+
 ERROR_SCHEMA = {
     "type": "object",
     "required": ["ok", "error"],

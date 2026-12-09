@@ -46,7 +46,12 @@ export function Header({ modules, onSignedOut }: Props) {
   const unit = me.data?.company?.profit_centre?.profcen_desc || `Unit ${session.profcen_cd}`
   const year = me.data?.session?.fy_label ?? session.financial_year
   const brand = me.data?.company.name || 'Sanjeevani Mini'
-  const monogram = brand.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase()
+  const monogram = brand
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
   const userMark = session.user_name.slice(0, 2).toUpperCase()
 
   return (
@@ -57,7 +62,9 @@ export function Header({ modules, onSignedOut }: Props) {
             <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-primary font-mono text-[11px] font-semibold text-primary-foreground">
               {monogram}
             </span>
-            <span className="max-w-48 truncate text-sm font-semibold tracking-tight text-foreground">{brand}</span>
+            <span className="max-w-48 truncate text-sm font-semibold tracking-tight text-foreground">
+              {brand}
+            </span>
           </Link>
           <span className="hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
           <button
@@ -68,11 +75,17 @@ export function Header({ modules, onSignedOut }: Props) {
             onClick={() => setPanel((value) => (value === 'modules' ? null : 'modules'))}
           >
             Modules
-            <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline">Ctrl ⇧ K</span>
+            <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline">
+              Ctrl ⇧ K
+            </span>
           </button>
         </div>
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-2 text-xs text-muted-foreground md:flex" role="group" aria-label="Session">
+          <div
+            className="hidden items-center gap-2 text-xs text-muted-foreground md:flex"
+            role="group"
+            aria-label="Session"
+          >
             <span className="font-medium text-foreground">{unit}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono">FY {year}</span>
@@ -95,7 +108,11 @@ export function Header({ modules, onSignedOut }: Props) {
         {panel === 'modules' && (
           <div className="absolute left-4 top-full z-30 mt-1.5 max-h-80 w-80 overflow-auto rounded-md border border-border bg-surface p-2 shadow-overlay">
             <p className="px-2 pb-2 pt-1 text-overline text-muted-foreground">Switch module</p>
-            <ModuleList modules={modules} current={location.pathname} onClose={() => setPanel(null)} />
+            <ModuleList
+              modules={modules}
+              current={location.pathname}
+              onClose={() => setPanel(null)}
+            />
           </div>
         )}
         {panel === 'switch' && (
@@ -107,42 +124,80 @@ export function Header({ modules, onSignedOut }: Props) {
           </section>
         )}
         {panel === 'user' && (
-          <div id="user-menu" className="absolute right-4 top-full z-30 mt-1.5 flex w-64 flex-col gap-1 rounded-md border border-border bg-surface p-2 shadow-overlay" role="menu">
+          <div
+            id="user-menu"
+            className="absolute right-4 top-full z-30 mt-1.5 flex w-64 flex-col gap-1 rounded-md border border-border bg-surface p-2 shadow-overlay"
+            role="menu"
+          >
             <div className="mb-1 border-b border-border px-2 pb-2">
               <p className="text-sm font-medium text-foreground">{session.user_name}</p>
               <p className="text-xs text-muted-foreground">{session.role_name || 'No role'}</p>
-              <p className="mt-1 text-xs text-muted-foreground sm:hidden">{unit} · FY {year}</p>
+              <p className="mt-1 text-xs text-muted-foreground sm:hidden">
+                {unit} · FY {year}
+              </p>
             </div>
-          <Button className="w-full justify-start sm:hidden" variant="ghost" size="sm" role="menuitem" onClick={() => setPanel('switch')}>
-            Switch
-          </Button>
-          <Button className="w-full justify-start" variant="ghost" size="sm" role="menuitem" onClick={() => setPanel('password')}>
-            Change password
-          </Button>
-          <Button className="w-full justify-start" variant="ghost" size="sm" role="menuitem" onClick={() => setPanel('session')}>
-            This session
-          </Button>
-          <Button className="w-full justify-start" variant="ghost" size="sm" role="menuitem" onClick={() => { void signOut().then(onSignedOut) }}>
-            Sign out
-          </Button>
-        </div>
-      )}
-      {panel === 'password' && (
-        <section className="absolute right-4 top-full z-30 mt-1.5 w-80 rounded-md border border-border bg-surface p-4 shadow-overlay" aria-label="Change password">
-          <ChangePasswordForm onDone={() => setPanel(null)} />
-        </section>
-      )}
-      {panel === 'session' && (
-        <section className="absolute right-4 top-full z-30 mt-1.5 w-80 rounded-md border border-border bg-surface p-4 text-sm shadow-overlay" aria-label="This session">
-          <p className="text-foreground">
-            {session.user_name} · {session.role_name || 'No role'} · {unit} · FY {year}
-          </p>
-          <Button variant="secondary" size="sm" onClick={() => setPanel(null)}>
-            Close
-          </Button>
-        </section>
-      )}
-    </div>
+            <Button
+              className="w-full justify-start sm:hidden"
+              variant="ghost"
+              size="sm"
+              role="menuitem"
+              onClick={() => setPanel('switch')}
+            >
+              Switch
+            </Button>
+            <Button
+              className="w-full justify-start"
+              variant="ghost"
+              size="sm"
+              role="menuitem"
+              onClick={() => setPanel('password')}
+            >
+              Change password
+            </Button>
+            <Button
+              className="w-full justify-start"
+              variant="ghost"
+              size="sm"
+              role="menuitem"
+              onClick={() => setPanel('session')}
+            >
+              This session
+            </Button>
+            <Button
+              className="w-full justify-start"
+              variant="ghost"
+              size="sm"
+              role="menuitem"
+              onClick={() => {
+                void signOut().then(onSignedOut)
+              }}
+            >
+              Sign out
+            </Button>
+          </div>
+        )}
+        {panel === 'password' && (
+          <section
+            className="absolute right-4 top-full z-30 mt-1.5 w-80 rounded-md border border-border bg-surface p-4 shadow-overlay"
+            aria-label="Change password"
+          >
+            <ChangePasswordForm onDone={() => setPanel(null)} />
+          </section>
+        )}
+        {panel === 'session' && (
+          <section
+            className="absolute right-4 top-full z-30 mt-1.5 w-80 rounded-md border border-border bg-surface p-4 text-sm shadow-overlay"
+            aria-label="This session"
+          >
+            <p className="text-foreground">
+              {session.user_name} · {session.role_name || 'No role'} · {unit} · FY {year}
+            </p>
+            <Button variant="secondary" size="sm" onClick={() => setPanel(null)}>
+              Close
+            </Button>
+          </section>
+        )}
+      </div>
     </header>
   )
 }
@@ -172,7 +227,9 @@ function ModuleList({
                 : 'border-transparent text-foreground hover:bg-background'
             }`}
           >
-            <span className={`flex h-7 w-7 items-center justify-center rounded-sm ${here ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground'}`}>
+            <span
+              className={`flex h-7 w-7 items-center justify-center rounded-sm ${here ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground'}`}
+            >
               <ModuleIcon module={tile.module} className="h-4 w-4" />
             </span>
             <span className="truncate">{tile.name}</span>

@@ -56,12 +56,22 @@ export function ReportsScreen({
         actions={
           <>
             {permit(rights, rights.can_excel) && (
-              <Button type="button" variant="secondary" disabled={!rights.ready} onClick={() => void download('xlsx')}>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={!rights.ready}
+                onClick={() => void download('xlsx')}
+              >
                 Excel
               </Button>
             )}
             {permit(rights, rights.can_pdf) && (
-              <Button type="button" variant="secondary" disabled={!rights.ready} onClick={() => void download('pdf')}>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={!rights.ready}
+                onClick={() => void download('pdf')}
+              >
                 PDF
               </Button>
             )}
@@ -107,7 +117,14 @@ function FilterField({
   onChange: (value: string) => void
 }) {
   if (filter.name === 'date_from' || filter.name === 'date_to') {
-    return <TextField label={filter.label} type="date" value={value} onChange={(event) => onChange(event.target.value)} />
+    return (
+      <TextField
+        label={filter.label}
+        type="date"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    )
   }
   if (filter.name === 'active') {
     return (
@@ -138,7 +155,13 @@ function FilterField({
       />
     )
   }
-  return <TextField label={filter.label} value={value} onChange={(event) => onChange(event.target.value)} />
+  return (
+    <TextField
+      label={filter.label}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  )
 }
 
 async function downloadError(caught: unknown): Promise<string> {

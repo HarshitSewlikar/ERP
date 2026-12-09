@@ -40,7 +40,8 @@ export function MisScreen() {
   const selected = visible.some((item) => item.key === tab) ? tab : (visible[0]?.key ?? '')
   const body = useQuery({
     queryKey: [...sessionKey(session), 'mis-tab', selected],
-    queryFn: async () => (await api.get<Envelope<TabBody>>(`/api/mis/summary/${selected}/`)).data.data,
+    queryFn: async () =>
+      (await api.get<Envelope<TabBody>>(`/api/mis/summary/${selected}/`)).data.data,
     enabled: summary.isSuccess && selected !== '',
   })
   if (summary.isError) return <Alert>{(summary.error as ApiError).message}</Alert>
@@ -52,7 +53,11 @@ export function MisScreen() {
         title="MIS"
         description={`Unit ${summary.data.context.profcen} · FY ${summary.data.context.fy_label}`}
       />
-      <div role="tablist" aria-label="MIS sections" className="flex flex-wrap gap-1 border-b border-border">
+      <div
+        role="tablist"
+        aria-label="MIS sections"
+        className="flex flex-wrap gap-1 border-b border-border"
+      >
         {visible.map((item) => {
           const active = item.key === selected
           return (
@@ -62,9 +67,9 @@ export function MisScreen() {
               role="tab"
               aria-selected={active}
               className={
-                 active
-                   ? 'border-b-2 border-primary px-2 pb-2 text-sm font-semibold text-primary'
-                   : 'border-b-2 border-transparent px-2 pb-2 text-sm text-muted-foreground hover:text-foreground'
+                active
+                  ? 'border-b-2 border-primary px-2 pb-2 text-sm font-semibold text-primary'
+                  : 'border-b-2 border-transparent px-2 pb-2 text-sm text-muted-foreground hover:text-foreground'
               }
               onClick={() => setTab(item.key)}
             >
@@ -79,10 +84,14 @@ export function MisScreen() {
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 py-2">
             <p className="text-sm text-muted-foreground">{body.data.period}</p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted-foreground">Read-only view</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted-foreground">
+              Read-only view
+            </p>
           </div>
           {body.data.notes.map((note) => (
-            <p key={note} className="text-sm text-muted-foreground">{note}</p>
+            <p key={note} className="text-sm text-muted-foreground">
+              {note}
+            </p>
           ))}
           {body.data.blocks.map((block, index) => (
             <BlockView key={index} block={block} />

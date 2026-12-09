@@ -35,7 +35,9 @@ export function DataTable<T>({
     <section className="space-y-2">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-overline font-semibold text-muted-foreground">{caption}</h2>
-        <span className="font-mono text-[11px] text-muted-foreground">{rows.length} row{rows.length === 1 ? '' : 's'}</span>
+        <span className="font-mono text-[11px] text-muted-foreground">
+          {rows.length} row{rows.length === 1 ? '' : 's'}
+        </span>
       </div>
       <div className="overflow-x-auto rounded-md border border-border bg-surface">
         <table className="min-w-full text-left text-sm">

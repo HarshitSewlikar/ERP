@@ -21,12 +21,7 @@ export function Sidebar({ moduleRoute, moduleName, menus, pathname }: Props) {
       )}
       <div className="space-y-0.5">
         {menus.map((node) => (
-          <Branch
-            key={node.menu_id}
-            node={node}
-            moduleRoute={moduleRoute}
-            pathname={pathname}
-          />
+          <Branch key={node.menu_id} node={node} moduleRoute={moduleRoute} pathname={pathname} />
         ))}
       </div>
     </nav>

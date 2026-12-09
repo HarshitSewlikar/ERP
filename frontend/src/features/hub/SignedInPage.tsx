@@ -8,8 +8,7 @@ import { signOut } from '../../lib/auth/signOut'
 import { useMe } from './api'
 import { SwitchContextForm } from './SwitchContextForm'
 
-const card =
-  'rounded-md border border-border bg-surface p-6 shadow-sm'
+const card = 'rounded-md border border-border bg-surface p-6 shadow-sm'
 
 /** Stands in for the hub until the menu endpoints exist (Milestone 3). */
 export function SignedInPage() {

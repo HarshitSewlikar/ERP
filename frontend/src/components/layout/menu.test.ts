@@ -59,6 +59,8 @@ describe('menuHref', () => {
   })
 
   it('maps an unbuilt absolute path outside the finance module to its menu screen', () => {
-    expect(menuHref('/finance-management', node('/finance/ledger'))).toBe('/finance-management/menu/315')
+    expect(menuHref('/finance-management', node('/finance/ledger'))).toBe(
+      '/finance-management/menu/315',
+    )
   })
 })

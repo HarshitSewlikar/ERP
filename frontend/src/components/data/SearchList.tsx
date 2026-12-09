@@ -35,8 +35,16 @@ export function SearchList<T>({ label, items, pending, error, empty, itemKey, re
       </form>
       {error && <Alert>{error}</Alert>}
       {pending && <Busy>Loading...</Busy>}
-      {!pending && q && items?.length === 0 && <p className="rounded-md border border-dashed border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">{empty}</p>}
-      {!pending && !q && <p className="rounded-md border border-dashed border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">Search to see results.</p>}
+      {!pending && q && items?.length === 0 && (
+        <p className="rounded-md border border-dashed border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">
+          {empty}
+        </p>
+      )}
+      {!pending && !q && (
+        <p className="rounded-md border border-dashed border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">
+          Search to see results.
+        </p>
+      )}
       <ul className="space-y-1 text-sm">
         {(q ? (items ?? []) : []).map((item, index) => (
           <li key={itemKey ? itemKey(item, index) : index}>{render(item)}</li>

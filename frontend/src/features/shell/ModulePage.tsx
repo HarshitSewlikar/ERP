@@ -18,7 +18,9 @@ import type { MenuNode } from '../../lib/api/types'
 import { adminKind } from '../admin/screens'
 import { useMe, useMenuTree, useMyModules } from '../hub/api'
 
-const AdminScreen = lazy(() => import('../admin/AdminScreen').then((m) => ({ default: m.AdminScreen })))
+const AdminScreen = lazy(() =>
+  import('../admin/AdminScreen').then((m) => ({ default: m.AdminScreen })),
+)
 const MaterialsDashboardPage = lazy(() =>
   import('../materials/DashboardPage').then((m) => ({ default: m.MaterialsDashboardPage })),
 )
@@ -79,13 +81,19 @@ export function ModulePage() {
     return <Navigate to={dest} replace />
   }
 
-  const onHome = (location.pathname === route || location.pathname === `${route}/`) && menuCode === ''
+  const onHome =
+    (location.pathname === route || location.pathname === `${route}/`) && menuCode === ''
   const treeAllows = Boolean(screen && screen.permissions.can_view)
   const rightsAllow = menuCode === '' || !rights.ready || rights.flags.can_view
   const allowed = treeAllows && rightsAllow
 
   return (
-    <AppShell moduleRoute={route} moduleName={tile?.name} menus={menus} pathname={location.pathname}>
+    <AppShell
+      moduleRoute={route}
+      moduleName={tile?.name}
+      menus={menus}
+      pathname={location.pathname}
+    >
       <Breadcrumbs
         moduleName={tile?.name ?? module}
         moduleRoute={route}
@@ -94,7 +102,9 @@ export function ModulePage() {
       />
       {tree.isError && <Alert>{tree.error.message}</Alert>}
       {tree.isLoading && <Busy>Loading the menu...</Busy>}
-      {tree.isSuccess && !onHome && screen && !allowed && <Alert>You do not have this screen.</Alert>}
+      {tree.isSuccess && !onHome && screen && !allowed && (
+        <Alert>You do not have this screen.</Alert>
+      )}
       {tree.isSuccess && !onHome && !screen && <MissingPage backTo={route} />}
       {onHome && <ModuleHome name={tile?.name ?? module} menus={menus} route={route} />}
       {!onHome && screen && allowed && (
@@ -106,7 +116,15 @@ export function ModulePage() {
   )
 }
 
-function ScreenBody({ formName, menuName, backTo }: { formName: string; menuName: string; backTo: string }) {
+function ScreenBody({
+  formName,
+  menuName,
+  backTo,
+}: {
+  formName: string
+  menuName: string
+  backTo: string
+}) {
   if (formName === 'MATERIALSDASHBOARD') return <MaterialsDashboardPage />
   if (formName === 'SALESDASHBOARD') return <SalesDashboardPage />
   if (formName === 'FRMMISINFO') return <MisScreen />
@@ -148,7 +166,10 @@ function ModuleHome({ name, menus, route }: { name: string; menus: MenuNode[]; r
                       <ul className="space-y-0.5">
                         {node.children.map((child) =>
                           child.children.length > 0 ? (
-                            <li key={child.menu_id} className="px-2 py-1.5 text-sm font-medium text-muted-foreground">
+                            <li
+                              key={child.menu_id}
+                              className="px-2 py-1.5 text-sm font-medium text-muted-foreground"
+                            >
                               {child.menu_name}
                             </li>
                           ) : (
@@ -193,7 +214,9 @@ function LeafLink({ node, route }: { node: MenuNode; route: string }) {
           <span className="truncate">{node.menu_name}</span>
           <MenuMark report={node.is_report} built={built} />
         </span>
-        <span aria-hidden="true" className="text-muted-foreground">{built ? '→' : '·'}</span>
+        <span aria-hidden="true" className="text-muted-foreground">
+          {built ? '→' : '·'}
+        </span>
       </Link>
     </li>
   )
@@ -201,12 +224,15 @@ function LeafLink({ node, route }: { node: MenuNode; route: string }) {
 
 function MissingPage({ backTo }: { backTo: string }) {
   return (
-      <EmptyState>
-        <p className="text-base font-medium text-foreground">This page does not exist</p>
-        <Link to={backTo} className="inline-flex min-h-6 items-center text-primary underline hover:underline">
-          Back to the module
-        </Link>
-      </EmptyState>
+    <EmptyState>
+      <p className="text-base font-medium text-foreground">This page does not exist</p>
+      <Link
+        to={backTo}
+        className="inline-flex min-h-6 items-center text-primary underline hover:underline"
+      >
+        Back to the module
+      </Link>
+    </EmptyState>
   )
 }
 
@@ -216,7 +242,10 @@ function NotBuiltYet({ name, backTo }: { name: string; backTo: string }) {
       <PageHeader title={name} />
       <EmptyState>
         <p>Not built yet.</p>
-        <Link to={backTo} className="inline-flex min-h-6 items-center text-primary underline hover:underline">
+        <Link
+          to={backTo}
+          className="inline-flex min-h-6 items-center text-primary underline hover:underline"
+        >
           Back to the module
         </Link>
       </EmptyState>

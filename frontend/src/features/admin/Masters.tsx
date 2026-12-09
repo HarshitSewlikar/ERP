@@ -91,12 +91,25 @@ export function RolesScreen() {
               cell: (row) => (
                 <span className="flex gap-2">
                   {permit(rights, rights.can_edit) && (
-                    <Button type="button" size="sm" variant="secondary" disabled={!rights.ready} onClick={() => setEditing(row)}>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      disabled={!rights.ready}
+                      onClick={() => setEditing(row)}
+                    >
                       Edit
                     </Button>
                   )}
                   {permit(rights, rights.can_delete) && row.users === 0 && (
-                    <Button type="button" size="sm" variant="destructive" className="ml-2" disabled={!rights.ready} onClick={() => setPendingDelete(row.id)}>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="destructive"
+                      className="ml-2"
+                      disabled={!rights.ready}
+                      onClick={() => setPendingDelete(row.id)}
+                    >
                       Delete
                     </Button>
                   )}
@@ -237,7 +250,13 @@ export function CentresScreen() {
               header: 'Actions',
               cell: (row) =>
                 permit(rights, rights.can_edit) ? (
-                  <Button type="button" size="sm" variant="secondary" disabled={!rights.ready} onClick={() => setEditing(row)}>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    disabled={!rights.ready}
+                    onClick={() => setEditing(row)}
+                  >
                     Edit
                   </Button>
                 ) : null,
@@ -308,7 +327,9 @@ export function YearsScreen() {
   const years = useAdminQuery<Year[]>('/api/admin/financial-years/')
   const write = useAdminWrite()
   const [error, setError] = useState('')
-  const [pending, setPending] = useState<null | { title: string; run: (reason: string) => void }>(null)
+  const [pending, setPending] = useState<null | { title: string; run: (reason: string) => void }>(
+    null,
+  )
   if (years.isError) return <Alert>{years.error.message}</Alert>
   return (
     <div className="space-y-4">
@@ -316,22 +337,22 @@ export function YearsScreen() {
         title="Financial years"
         actions={
           permit(rights, rights.can_add) && (
-          <Button
-            type="button"
-            disabled={!rights.ready}
-            onClick={() =>
-              setPending({
-                title: 'Add the next year',
-                run: (reason) =>
-                  write.mutate(
-                    { method: 'post', path: '/api/admin/financial-years/', body: { reason } },
-                    { onError: (err) => setError(problem(err)) },
-                  ),
-              })
-            }
-          >
-            Add next year
-          </Button>
+            <Button
+              type="button"
+              disabled={!rights.ready}
+              onClick={() =>
+                setPending({
+                  title: 'Add the next year',
+                  run: (reason) =>
+                    write.mutate(
+                      { method: 'post', path: '/api/admin/financial-years/', body: { reason } },
+                      { onError: (err) => setError(problem(err)) },
+                    ),
+                })
+              }
+            >
+              Add next year
+            </Button>
           )
         }
       />
@@ -427,12 +448,12 @@ export function CompanyScreen() {
         }}
       >
         <div className="sm:col-span-2">
-        <TextField
-          label="Name"
-          name="company"
-          defaultValue={row.company}
-          disabled={!rights.ready || !rights.can_edit}
-        />
+          <TextField
+            label="Name"
+            name="company"
+            defaultValue={row.company}
+            disabled={!rights.ready || !rights.can_edit}
+          />
         </div>
         <TextField
           label="Address"
@@ -446,14 +467,24 @@ export function CompanyScreen() {
           defaultValue={row.add2}
           disabled={!rights.ready || !rights.can_edit}
         />
-        <TextField label="City" name="city" defaultValue={row.city} disabled={!rights.ready || !rights.can_edit} />
+        <TextField
+          label="City"
+          name="city"
+          defaultValue={row.city}
+          disabled={!rights.ready || !rights.can_edit}
+        />
         <TextField
           label="State"
           name="state"
           defaultValue={row.state}
           disabled={!rights.ready || !rights.can_edit}
         />
-        <TextField label="PIN" name="pin" defaultValue={row.pin} disabled={!rights.ready || !rights.can_edit} />
+        <TextField
+          label="PIN"
+          name="pin"
+          defaultValue={row.pin}
+          disabled={!rights.ready || !rights.can_edit}
+        />
         <TextField
           label="Phone"
           name="phone"
@@ -474,7 +505,13 @@ export function CompanyScreen() {
         />
         {permit(rights, rights.can_edit) && (
           <div className="sm:col-span-2">
-            <TextField label="Reason" name="reason" required minLength={3} hint="At least 3 characters." />
+            <TextField
+              label="Reason"
+              name="reason"
+              required
+              minLength={3}
+              hint="At least 3 characters."
+            />
           </div>
         )}
         {permit(rights, rights.can_edit) && (
@@ -525,17 +562,20 @@ export function MenusScreen() {
         title="Menu management"
         actions={
           <>
-        <SelectField
-          label="Module"
-          value={module}
-          onChange={(event) => setChosen(event.target.value)}
-          options={(modules.data ?? []).map((tile) => ({ value: tile.module, label: tile.name }))}
-        />
-        {permit(rights, rights.can_add) && (
-          <Button type="button" disabled={!rights.ready} onClick={() => setAdding(true)}>
-            Add menu
-          </Button>
-        )}
+            <SelectField
+              label="Module"
+              value={module}
+              onChange={(event) => setChosen(event.target.value)}
+              options={(modules.data ?? []).map((tile) => ({
+                value: tile.module,
+                label: tile.name,
+              }))}
+            />
+            {permit(rights, rights.can_add) && (
+              <Button type="button" disabled={!rights.ready} onClick={() => setAdding(true)}>
+                Add menu
+              </Button>
+            )}
           </>
         }
       />
@@ -559,7 +599,13 @@ export function MenusScreen() {
               cell: (row) => (
                 <span className="flex gap-2">
                   {permit(rights, rights.can_edit) && (
-                    <Button type="button" size="sm" variant="secondary" disabled={!rights.ready} onClick={() => setEditing(row)}>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      disabled={!rights.ready}
+                      onClick={() => setEditing(row)}
+                    >
                       Edit
                     </Button>
                   )}

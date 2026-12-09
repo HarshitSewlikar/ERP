@@ -36,7 +36,9 @@ function Tile({ name, module, to }: { name: string; module: string; to: string }
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-primary/10 text-primary">
           <ModuleIcon module={module} className="h-5 w-5" />
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{module}</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+          {module}
+        </span>
       </div>
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold text-foreground">{name}</p>
@@ -91,7 +93,8 @@ export function HubPage() {
     tiles.map((tile) => tile.route),
     '/',
   )
-  if (mine.isSuccess && dest !== '/' && params.get('stay') !== '1') return <Navigate to={dest} replace />
+  if (mine.isSuccess && dest !== '/' && params.get('stay') !== '1')
+    return <Navigate to={dest} replace />
   return (
     <AppShell>
       <div className="mb-5">

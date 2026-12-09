@@ -17,7 +17,7 @@ TABS = (
     ("budget_acc", "Budget(Acc)"),
     ("payroll", "PayRoll"),
 )
-BUILT = {"sales", "material", "accounting"}
+BUILT = {"sales", "material", "accounting", "reports", "budget", "budget_acc", "payroll"}
 
 
 def _shown() -> dict[str, bool]:
@@ -87,6 +87,16 @@ def _unbuilt(key: str, label: str, fy: FinancialYear) -> dict:
 
 
 def _built(unit: str, fy: FinancialYear, key: str) -> dict:
+    from .extra_tabs import budget, budget_acc, payroll, reports
     from .tabs import accounting, material, sales
 
-    return {"sales": sales, "material": material, "accounting": accounting}[key](unit, fy)
+    builders = {
+        "sales": sales,
+        "material": material,
+        "accounting": accounting,
+        "reports": reports,
+        "budget": budget,
+        "budget_acc": budget_acc,
+        "payroll": payroll,
+    }
+    return builders[key](unit, fy)

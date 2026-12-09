@@ -48,12 +48,7 @@ export function ReasonDialog({
         <Button type="button" variant="secondary" onClick={onClose}>
           Cancel
         </Button>
-        <Button
-          type="submit"
-          form={formId}
-          variant="primary"
-          disabled={reason.trim().length < 3}
-        >
+        <Button type="submit" form={formId} variant="primary" disabled={reason.trim().length < 3}>
           Confirm
         </Button>
       </div>

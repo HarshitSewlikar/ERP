@@ -29,7 +29,9 @@ export function PublicFrame({
             </span>
             <div>
               <h1 className="text-sm font-semibold tracking-tight text-foreground">{title}</h1>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">ERP workspace</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                ERP workspace
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-2">

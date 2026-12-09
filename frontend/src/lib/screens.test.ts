@@ -126,4 +126,3 @@ describe('applyUnavailable edge cases', () => {
     expect(shown[0].children).toHaveLength(1)
   })
 })
-

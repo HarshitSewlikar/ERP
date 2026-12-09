@@ -74,11 +74,14 @@ def test_mis_sales_material_and_accounting_follow_the_appendix(api, sign_in):
     assert "Creditors" in account_labels
 
 
-def test_an_unbuilt_mis_tab_says_so(api, sign_in):
+def test_the_reports_mis_tab_is_built(api, sign_in):
     sign_in("sales")
     response = api.get("/api/mis/summary/reports/")
     assert response.status_code == 200, response.json()
-    assert response.json()["data"]["notes"] == ["Not built in the trainee version"]
+    data = response.json()["data"]
+    assert data["key"] == "reports"
+    assert "Not built in the trainee version" not in data["notes"]
+    assert data["blocks"]
 
 
 def test_a_number_series_cannot_move_backwards(api, sign_in):

@@ -3,8 +3,7 @@ import { createPortal } from 'react-dom'
 
 import { CloseIcon } from '../icons'
 
-const FOCUSABLE =
-  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 export function Dialog({
   title,
@@ -96,7 +95,9 @@ export function Dialog({
         </div>
         <div className="overflow-auto px-4 py-4 sm:px-6">{children}</div>
         {footer && (
-          <div className="flex justify-end gap-2 border-t border-border bg-background px-4 py-3 sm:px-6">{footer}</div>
+          <div className="flex justify-end gap-2 border-t border-border bg-background px-4 py-3 sm:px-6">
+            {footer}
+          </div>
         )}
       </div>
     </div>,

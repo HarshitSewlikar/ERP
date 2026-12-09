@@ -92,7 +92,13 @@ export function AdminScreen({ formName }: { formName: string }) {
 
 type Figure = { key: string; label: string; value: number; route: string }
 type RoleCount = { role_name: string; users: number }
-type Change = { at: string; actor_name: string; action: string; target_label: string; reason: string }
+type Change = {
+  at: string
+  actor_name: string
+  action: string
+  target_label: string
+  reason: string
+}
 
 function Dashboard() {
   const session = useSession()
@@ -100,16 +106,20 @@ function Dashboard() {
     queryKey: [...sessionKey(session), 'admin-dashboard'],
     queryFn: async () =>
       (
-        await api.get<Envelope<{ figures: Figure[]; roles: RoleCount[]; recent_changes: Change[] }>>(
-          '/api/admin/dashboard/',
-        )
+        await api.get<
+          Envelope<{ figures: Figure[]; roles: RoleCount[]; recent_changes: Change[] }>
+        >('/api/admin/dashboard/')
       ).data.data,
   })
   if (query.isError) return <Alert>{(query.error as ApiError).message}</Alert>
   if (!query.data) return <Busy>Loading the dashboard...</Busy>
   return (
     <div className="space-y-6">
-      <PageHeader kicker="Administration" title="Dashboard" description="Roles, users and recently audited administrative changes." />
+      <PageHeader
+        kicker="Administration"
+        title="Dashboard"
+        description="Roles, users and recently audited administrative changes."
+      />
       <div className="grid gap-3 sm:grid-cols-3">
         {query.data.figures.map((figure) => (
           <MetricCard
@@ -163,7 +173,9 @@ type Series = {
 }
 
 function SwitchesScreen() {
-  const query = useAdminQuery<{ feature_flags: Flag[]; policies: Policy[] }>('/api/admin/feature-switches/')
+  const query = useAdminQuery<{ feature_flags: Flag[]; policies: Policy[] }>(
+    '/api/admin/feature-switches/',
+  )
   const write = useAdminWrite()
   const [editing, setEditing] = useState<Flag | Policy | null>(null)
   const [kind, setKind] = useState<'flag' | 'policy'>('flag')
@@ -275,7 +287,11 @@ function SwitchesScreen() {
         >
           {error && <Alert>{error}</Alert>}
           {kind === 'policy' && (
-            <TextField label="Value" value={value} onChange={(event) => setValue(event.target.value)} />
+            <TextField
+              label="Value"
+              value={value}
+              onChange={(event) => setValue(event.target.value)}
+            />
           )}
           <TextField
             label="Reason"
@@ -295,7 +311,9 @@ function NumberingScreen() {
   const [next, setNext] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
   const [saved, setSaved] = useState('')
-  const [pending, setPending] = useState<null | { title: string; body: Record<string, string> }>(null)
+  const [pending, setPending] = useState<null | { title: string; body: Record<string, string> }>(
+    null,
+  )
   if (query.isError) return <Alert>{query.error.message}</Alert>
   if (!query.data) return <Busy>Loading number series...</Busy>
   const rows = query.data
@@ -304,7 +322,11 @@ function NumberingScreen() {
     setError('')
     setSaved('')
     try {
-      await write.mutateAsync({ method: 'post', path: '/api/admin/numbering/', body: { ...body, reason } })
+      await write.mutateAsync({
+        method: 'post',
+        path: '/api/admin/numbering/',
+        body: { ...body, reason },
+      })
       setSaved('Saved.')
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The change failed.')

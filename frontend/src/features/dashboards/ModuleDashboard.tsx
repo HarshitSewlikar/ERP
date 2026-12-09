@@ -23,7 +23,12 @@ type Figure = {
   previous?: number
   route?: string
 }
-type Chart = { key: string; label: string; series: { label: string; value: number }[]; route?: string }
+type Chart = {
+  key: string
+  label: string
+  series: { label: string; value: number }[]
+  route?: string
+}
 type Table = { key: string; label: string; columns: string[]; rows: unknown[][]; route?: string }
 type Body = { figures: Figure[]; charts: Chart[]; tables: Table[] }
 

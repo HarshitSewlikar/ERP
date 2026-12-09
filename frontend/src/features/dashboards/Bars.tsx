@@ -17,9 +17,20 @@ const tooltip = {
   boxShadow: '0 16px 32px -8px rgb(16 24 32 / 0.18)',
 }
 
-export function Bars({ label, series }: { label: string; series: { label: string; value: number }[] }) {
+export function Bars({
+  label,
+  series,
+}: {
+  label: string
+  series: { label: string; value: number }[]
+}) {
   const data = useMemo(
-    () => series.map((point) => ({ name: shortLabel(point.label), full: point.label, value: point.value })),
+    () =>
+      series.map((point) => ({
+        name: shortLabel(point.label),
+        full: point.label,
+        value: point.value,
+      })),
     [series],
   )
   if (data.length === 0) {
@@ -35,7 +46,14 @@ export function Bars({ label, series }: { label: string; series: { label: string
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} stroke="rgb(var(--color-border))" strokeOpacity={0.6} />
-            <XAxis dataKey="name" tick={axis} tickLine={false} axisLine={false} interval="preserveStartEnd" height={32} />
+            <XAxis
+              dataKey="name"
+              tick={axis}
+              tickLine={false}
+              axisLine={false}
+              interval="preserveStartEnd"
+              height={32}
+            />
             <YAxis tick={axis} tickLine={false} axisLine={false} width={48} />
             <Tooltip
               cursor={{ fill: 'rgb(var(--color-primary) / 0.05)' }}
@@ -43,7 +61,12 @@ export function Bars({ label, series }: { label: string; series: { label: string
               labelStyle={{ color: 'rgb(var(--color-muted-foreground))', marginBottom: 4 }}
               labelFormatter={(_label, payload) => String(payload?.[0]?.payload?.full ?? _label)}
             />
-            <Bar dataKey="value" fill="rgb(var(--color-accent))" radius={[2, 2, 0, 0]} maxBarSize={36} />
+            <Bar
+              dataKey="value"
+              fill="rgb(var(--color-accent))"
+              radius={[2, 2, 0, 0]}
+              maxBarSize={36}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

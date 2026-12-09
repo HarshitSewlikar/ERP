@@ -7,7 +7,15 @@ import { EmptyState } from '../../components/data/EmptyState'
 import { FilterBar } from '../../components/data/FilterBar'
 import { ReasonDialog } from '../../components/data/ReasonDialog'
 import { PageHeader } from '../../components/layout/PageHeader'
-import { Alert, Busy, Button, SelectField, Status, StatusMark, TextField } from '../../components/form'
+import {
+  Alert,
+  Busy,
+  Button,
+  SelectField,
+  Status,
+  StatusMark,
+  TextField,
+} from '../../components/form'
 import type { ApiError } from '../../lib/api/errors'
 import type { Envelope } from '../../lib/api/types'
 import { permit, useRights } from '../../lib/rights'
@@ -41,7 +49,9 @@ export function UsersScreen() {
   const [sessionsFor, setSessionsFor] = useState<UserRow | null>(null)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
-  const [pending, setPending] = useState<{ title: string; run: (reason: string) => void } | null>(null)
+  const [pending, setPending] = useState<{ title: string; run: (reason: string) => void } | null>(
+    null,
+  )
   const query = useQuery({
     queryKey: [...sessionKey(session), 'admin-users', q],
     queryFn: async () =>
@@ -158,7 +168,13 @@ export function UsersScreen() {
                   cell: (user) => (
                     <span className="flex flex-wrap gap-2">
                       {permit(rights, rights.can_edit) && (
-                        <Button type="button" size="sm" variant="secondary" disabled={!rights.ready} onClick={() => setEditing(user)}>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="secondary"
+                          disabled={!rights.ready}
+                          onClick={() => setEditing(user)}
+                        >
                           Edit
                         </Button>
                       )}
@@ -173,7 +189,9 @@ export function UsersScreen() {
                               title: 'Reset password',
                               run: (reason) =>
                                 act(`/api/admin/users/${user.id}/reset-password/`, reason, (data) =>
-                                  setNotice(`Temporary password for ${user.user_name}: ${data.temporary_password}`),
+                                  setNotice(
+                                    `Temporary password for ${user.user_name}: ${data.temporary_password}`,
+                                  ),
                                 ),
                             })
                           }
@@ -198,7 +216,12 @@ export function UsersScreen() {
                         </Button>
                       )}
                       {permit(rights, rights.can_view) && (
-                        <Button type="button" size="sm" variant="secondary" onClick={() => setSessionsFor(user)}>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => setSessionsFor(user)}
+                        >
                           Sessions
                         </Button>
                       )}
@@ -211,7 +234,8 @@ export function UsersScreen() {
                           onClick={() =>
                             setPending({
                               title: 'Deactivate',
-                              run: (reason) => act(`/api/admin/users/${user.id}/deactivate/`, reason),
+                              run: (reason) =>
+                                act(`/api/admin/users/${user.id}/deactivate/`, reason),
                             })
                           }
                         >
@@ -375,39 +399,46 @@ function SessionsDialog({
   const [ending, setEnding] = useState<string | null>(null)
   return (
     <>
-    <Dialog title={`Sessions for ${user.user_name}`} onClose={onClose}>
-      {sessions.isError && <Alert>{sessions.error.message}</Alert>}
-      {!sessions.data?.length && <p className="text-sm text-muted-foreground">No open session.</p>}
-      <ul className="space-y-2 text-sm">
-        {(sessions.data ?? []).map((row) => (
-          <li key={row.session_id} className="flex items-center justify-between gap-2">
-            <span>
-              {row.profcen_cd} · {row.financial_year}
-            </span>
-            <Button type="button" size="sm" variant="secondary" onClick={() => setEnding(row.session_id)}>
-              End
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </Dialog>
-    {ending && (
-      <ReasonDialog
-        title="End session"
-        onClose={() => setEnding(null)}
-        onConfirm={(reason) => {
-          write.mutate(
-            {
-              method: 'delete',
-              path: `/api/admin/users/${user.id}/sessions/${ending}/`,
-              body: { reason },
-            },
-            { onError: (err) => onError(err.message) },
-          )
-          setEnding(null)
-        }}
-      />
-    )}
+      <Dialog title={`Sessions for ${user.user_name}`} onClose={onClose}>
+        {sessions.isError && <Alert>{sessions.error.message}</Alert>}
+        {!sessions.data?.length && (
+          <p className="text-sm text-muted-foreground">No open session.</p>
+        )}
+        <ul className="space-y-2 text-sm">
+          {(sessions.data ?? []).map((row) => (
+            <li key={row.session_id} className="flex items-center justify-between gap-2">
+              <span>
+                {row.profcen_cd} · {row.financial_year}
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                onClick={() => setEnding(row.session_id)}
+              >
+                End
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </Dialog>
+      {ending && (
+        <ReasonDialog
+          title="End session"
+          onClose={() => setEnding(null)}
+          onConfirm={(reason) => {
+            write.mutate(
+              {
+                method: 'delete',
+                path: `/api/admin/users/${user.id}/sessions/${ending}/`,
+                body: { reason },
+              },
+              { onError: (err) => onError(err.message) },
+            )
+            setEnding(null)
+          }}
+        />
+      )}
     </>
   )
 }

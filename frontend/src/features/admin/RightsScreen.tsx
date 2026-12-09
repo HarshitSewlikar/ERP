@@ -183,7 +183,10 @@ export function RightsScreen() {
             setRoleId(event.target.value)
             setDraft(null)
           }}
-          options={(roles.data ?? []).map((role) => ({ value: String(role.id), label: role.role_name }))}
+          options={(roles.data ?? []).map((role) => ({
+            value: String(role.id),
+            label: role.role_name,
+          }))}
         />
         <SelectField
           label="Module"
@@ -210,12 +213,20 @@ export function RightsScreen() {
           ]}
         />
         {ready && (
-          <TextField label="Find a menu" value={menuQuery} onChange={(event) => setMenuQuery(event.target.value)} />
+          <TextField
+            label="Find a menu"
+            value={menuQuery}
+            onChange={(event) => setMenuQuery(event.target.value)}
+          />
         )}
       </FilterBar>
       {subject === 'user' && (
         <div className="flex flex-wrap items-end gap-3">
-          <TextField label="Find a user" value={userQuery} onChange={(event) => setUserQuery(event.target.value)} />
+          <TextField
+            label="Find a user"
+            value={userQuery}
+            onChange={(event) => setUserQuery(event.target.value)}
+          />
           <Button type="button" variant="secondary" onClick={() => void findUsers()}>
             Search
           </Button>
@@ -226,7 +237,10 @@ export function RightsScreen() {
               setUserId(event.target.value)
               setDraft(null)
             }}
-            options={people.map((person) => ({ value: String(person.id), label: person.user_name }))}
+            options={people.map((person) => ({
+              value: String(person.id),
+              label: person.user_name,
+            }))}
           />
         </div>
       )}
@@ -299,7 +313,9 @@ export function RightsScreen() {
             <tbody>
               {shown.map((row) => (
                 <tr key={row.menu_id}>
-                  <th className={`sticky left-0 z-10 border-r border-border bg-surface px-2 py-1 text-left font-normal text-muted-foreground pl-${Math.min(row.level, 3) * 3}`}>
+                  <th
+                    className={`sticky left-0 z-10 border-r border-border bg-surface px-2 py-1 text-left font-normal text-muted-foreground pl-${Math.min(row.level, 3) * 3}`}
+                  >
                     {subject === 'user' ? (
                       <button
                         type="button"
@@ -338,7 +354,12 @@ export function RightsScreen() {
           ))}
         </ul>
       )}
-      <TextField label="Reason" hint="At least 3 characters." value={reason} onChange={(event) => setReason(event.target.value)} />
+      <TextField
+        label="Reason"
+        hint="At least 3 characters."
+        value={reason}
+        onChange={(event) => setReason(event.target.value)}
+      />
       <div className="flex flex-wrap gap-2">
         {subject === 'user' && (
           <Button
